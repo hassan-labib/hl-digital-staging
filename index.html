@@ -474,6 +474,11 @@ var TXA={en:{adm:'Admin',em:'Email',pw:'Password',li:'Sign in',lo:'Sign out',new
  ar:{adm:'الإدارة',em:'الإيميل',pw:'كلمة السر',li:'دخول',lo:'خروج',new:'طلب جديد',ref:'تحديث',code:'كود الطلب',st:['تم الاستلام','جاري التنفيذ','تم التسليم'],nt:'ملاحظة بتظهر للعميل',sv:'حفظ',rp:'رد على العميل',sd:'إرسال',dl:'مسح الطلب',dc:'تمسح الطلب ده ورسايله؟',bk:'رجوع',no:'مفيش طلبات لسه.',bad:'الإيميل أو كلمة السر غلط.',net:'في مشكلة في الاتصال. جرب تاني.',cp:'نسخ الكود',cd:'اتنسخ',nm:'جديد',cl:'إغلاق',saved:'اتحفظ',nn:'الملاحظات هنا بتظهر للعميل. بدون بيانات شخصية.'}};
 function A(k){return TXA[lang][k]}
 function sbApi(p,o){return window.__stageApi(p,o)}
+var STN={received:1,progress:2,delivered:3},STK=['received','progress','delivered'];
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function bubbles(box,msgs,nm){box.innerHTML='';msgs.forEach(function(m){var d=mk('div','bb '+(m.sender==='admin'?'a':'c'));var w=m.sender==='admin'?'Hassan Labib Digital':(nm||'');if(w)d.appendChild(mk('span','who',w));d.appendChild(document.createTextNode(m.body));box.appendChild(d)});box.scrollTop=box.scrollHeight}
+// client side
+var curCode='',curNm='';function trName(){try{return localStorage.getItem('hl-name')||''}catch(e){return ''}}function setName(n){try{localStorage.setItem('hl-name',n)}catch(e){}}
 function trShow(d){var r=document.getElementById('trRes');r.classList.add('on');
   var n=d?STN[d.status]||1:0;document.querySelectorAll('#trRes .stp i').forEach(function(e,i){e.classList.toggle('on',n&&i<n)});
   document.getElementById('trSt').textContent=n?D[lang]['trS'+n]:D[lang].trNo;document.getElementById('trNt').textContent=d&&d.note?d.note:'';
