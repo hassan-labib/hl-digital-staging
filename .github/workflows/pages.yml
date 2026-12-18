@@ -41,6 +41,11 @@ jobs:
             cp services/$sv/index.html _site/services/$sv/index.html
             cp ar/services/$sv/index.html _site/ar/services/$sv/index.html
           done
+          mkdir -p _site/work _site/quote _site/ar/work _site/ar/quote
+          cp work/index.html _site/work/index.html
+          cp quote/index.html _site/quote/index.html
+          cp ar/work/index.html _site/ar/work/index.html
+          cp ar/quote/index.html _site/ar/quote/index.html
           mkdir -p _site/support
           cp support/index.html _site/support/index.html
           mkdir -p _site/assets/css _site/assets/js
