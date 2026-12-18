@@ -18,8 +18,12 @@
     d.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483000;' +
       'background:#b3261e;color:#fff;font:600 11px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;' +
       'padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);' +
-      'pointer-events:none;max-width:70vw;text-align:center';
+      'max-width:70vw;text-align:center;cursor:pointer;transition:opacity .4s ease';
+    d.title = 'Click to hide';
+    d.addEventListener('click', function () { d.remove(); });
     document.body.appendChild(d);
+    // step out of the way after a few seconds so it never covers the page
+    setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 500); }, 7000);
   }
 
   function toast(msg) {
