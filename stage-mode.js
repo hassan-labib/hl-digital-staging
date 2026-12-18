@@ -15,7 +15,8 @@
     d.id = 'stageBadge';
     d.setAttribute('dir', 'ltr');
     d.textContent = BADGE;
-    d.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483000;' +
+    var bottom = (window.matchMedia && window.matchMedia('(max-width:900px)').matches) ? '84px' : '10px';
+    d.style.cssText = 'position:fixed;left:10px;bottom:' + bottom + ';z-index:2147483000;' +
       'background:#b3261e;color:#fff;font:600 11px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;' +
       'padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);' +
       'max-width:70vw;text-align:center;cursor:pointer;transition:opacity .4s ease';
