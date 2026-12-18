@@ -1,0 +1,55 @@
+name: Deploy staging copy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode icons
+        run: |
+          for f in *.png.b64; do base64 -d "$f" > "${f%.b64}"; done
+          mkdir _site
+          cp *.html *.svg *.js *.webmanifest *.png _site/
+          cp robots.txt _site/
+          mkdir -p _site/ar
+          cp ar/index.html _site/ar/index.html
+          mkdir -p _site/hisn-al-muslim/privacy
+          cp hisn-privacy.html _site/hisn-al-muslim/privacy/index.html
+          mkdir -p _site/demo/talha
+          cp demo/talha/index.html _site/demo/talha/index.html
+          mkdir -p _site/demo/maestro
+          cp demo/maestro/index.html _site/demo/maestro/index.html
+          mkdir -p _site/demo/salon-wa
+          cp demo/salon-wa/index.html _site/demo/salon-wa/index.html
+          mkdir -p _site/demo/lili
+          cp demo/lili/index.html _site/demo/lili/index.html
+          mkdir -p _site/books
+          cp books/index.html _site/books/index.html
+          cp books/catalog.json _site/books/catalog.json
+          if [ -f books/certificates.json ]; then cp books/certificates.json _site/books/certificates.json; fi
+          cat galpart?.txt | base64 -d | tar xz -C _site
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Wait for the Pages artifact to be listed
+        run: sleep 20
+      - id: d
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
