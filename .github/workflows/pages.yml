@@ -36,6 +36,11 @@ jobs:
           cp demo/salon-wa/index.html _site/demo/salon-wa/index.html
           mkdir -p _site/demo/lili
           cp demo/lili/index.html _site/demo/lili/index.html
+          mkdir -p _site/support
+          cp support/index.html _site/support/index.html
+          mkdir -p _site/assets/css _site/assets/js
+          cp assets/css/site.css _site/assets/css/site.css
+          cp assets/js/site.js _site/assets/js/site.js
           mkdir -p _site/books
           cp books/index.html _site/books/index.html
           cp books/catalog.json _site/books/catalog.json
