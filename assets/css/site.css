@@ -232,3 +232,8 @@ section[id],div[id="contact"]{scroll-margin-top:92px}
 .pill{border:1px solid var(--line-2);border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
 .pill:hover{border-color:var(--gold);color:var(--gold-2)}
 [dir="rtl"] .fact dt{letter-spacing:0}
+
+/* two-column page sections that collapse on tablet and phone */
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,56px);align-items:start}
+.split>div{min-width:0}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
