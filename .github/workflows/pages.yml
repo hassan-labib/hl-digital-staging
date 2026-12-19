@@ -24,6 +24,7 @@ jobs:
           mkdir _site
           cp *.html *.svg *.js *.webmanifest *.png _site/
           cp robots.txt _site/
+          cp sitemap.xml _site/
           mkdir -p _site/ar
           cp ar/index.html _site/ar/index.html
           mkdir -p _site/hisn-al-muslim/privacy
