@@ -65,6 +65,21 @@ jobs:
           cp books/index.html _site/books/index.html
           cp ar/books/index.html _site/ar/books/index.html
           cp books/catalog.json _site/books/catalog.json
+          mkdir -p _site/books/covers
+          cp books/covers/Sm7Go.jpg _site/books/covers/Sm7Go.jpg
+          cp books/covers/EHK3T.jpg _site/books/covers/EHK3T.jpg
+          cp books/covers/uftCB.jpg _site/books/covers/uftCB.jpg
+          cp books/covers/JuiSD.jpg _site/books/covers/JuiSD.jpg
+          cp books/covers/rNJe5.jpg _site/books/covers/rNJe5.jpg
+          cp books/covers/tw60r.jpg _site/books/covers/tw60r.jpg
+          cp books/covers/LjeUF.jpg _site/books/covers/LjeUF.jpg
+          cp books/covers/A7YUe.jpg _site/books/covers/A7YUe.jpg
+          cp books/covers/gqnYS.jpg _site/books/covers/gqnYS.jpg
+          cp books/covers/hBY86.jpg _site/books/covers/hBY86.jpg
+          cp books/covers/fnyR9.jpg _site/books/covers/fnyR9.jpg
+          cp books/covers/iqcwT.jpg _site/books/covers/iqcwT.jpg
+          cp books/covers/ZXng0.jpg _site/books/covers/ZXng0.jpg
+          cp books/covers/4rvmV.jpg _site/books/covers/4rvmV.jpg
           if [ -f books/certificates.json ]; then cp books/certificates.json _site/books/certificates.json; fi
           cat galpart?.txt | base64 -d | tar xz -C _site
           ls -la _site

@@ -929,6 +929,12 @@ def validate_covers(items):
             problems.append('%s: no catalogue entry with Payhip id %s' % (name, stem))
         else:
             found += 1
+    # Covers are all-or-nothing: once any cover exists, every book in the
+    # catalogue must have one. A missing file means it did not arrive, not that
+    # the page should quietly fall back to text.
+    missing = [payhip_id(i.get('url', '')) for i in items if not cover_file(i.get('url', ''))]
+    if missing:
+        problems.append('no cover file for: ' + ', '.join(missing))
     if problems:
         raise SystemExit('cover check failed:\n  ' + '\n  '.join(problems))
     return found
@@ -938,8 +944,8 @@ def book_card(b, u, lang):
     cover = cover_file(b.get('url', ''))
     img = ''
     if cover:
-        img = ('<img src="%sbooks/covers/%s" alt="" loading="lazy" '
-               'style="display:block;width:100%%;aspect-ratio:3/4;object-fit:cover;'
+        img = ('<img src="%sbooks/covers/%s" alt="" loading="lazy" width="720" height="1018" '
+               'style="display:block;width:100%%;height:auto;aspect-ratio:720/1018;object-fit:contain;'
                'border-radius:10px;margin-bottom:10px">' % (u, cover))
     foot = 'Buy' if lang == 'en' else 'اشتري'
     return ('<a class="card card--flat card--mini book" href="%s" rel="noopener" target="_blank">%s'
