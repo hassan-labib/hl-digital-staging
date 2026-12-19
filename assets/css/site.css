@@ -93,7 +93,7 @@ ul{margin:0;padding:0;list-style:none}
 .card__body{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:12px;flex:1}
 .card h3{font-size:clamp(19px,1.7vw,23px)}
 .card p{color:var(--ink-2);font-size:15.5px}
-.card__tag{align-self:flex-start;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0d1119;background:var(--gold);padding:5px 10px;border-radius:999px}
+.card__tag{align-self:flex-start;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0d1119;background:var(--gold);padding:5px 10px;border-radius:999px}
 .card__tag--soft{background:rgba(255,255,255,.10);color:var(--ink-2)}
 .card__list{display:grid;gap:8px;margin-top:2px}
 .card__list li{position:relative;padding-inline-start:22px;font-size:15px;color:var(--ink-2)}
@@ -279,3 +279,10 @@ section[id],div[id="contact"]{scroll-margin-top:112px}
 .hl-adm-item small{color:var(--ink-3);font-size:12.5px}
 .hl-dot{justify-self:start;background:var(--gold);color:#0d1119;border-radius:999px;font-size:11px;font-weight:700;padding:2px 8px}
 @media (max-width:560px){.hl-send{grid-template-columns:1fr}.hl-b{max-width:100%}}
+
+/* touch targets: 44px minimum on small screens (QA fix) */
+@media (max-width:820px){
+  .site-footer a{min-height:44px;display:flex;align-items:center}
+  .card__foot{min-height:44px;display:flex;align-items:center}
+  .footer__grid h4{margin-bottom:2px}
+}

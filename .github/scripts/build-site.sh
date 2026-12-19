@@ -8,7 +8,7 @@ rm -rf _site
 for f in *.png.b64; do base64 -d "$f" > "${f%.b64}"; done
 mkdir -p _site
 
-for f in *.html *.svg *.png *.js *.webmanifest robots.txt sitemap.xml sitemap-pages.xml CNAME; do
+for f in *.html *.svg *.png *.jpg *.js *.webmanifest robots.txt sitemap.xml sitemap-pages.xml CNAME; do
   [ -e "$f" ] && cp "$f" _site/
 done
 
