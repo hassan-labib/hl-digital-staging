@@ -33,7 +33,7 @@ if [ -f books/certificates.json ]; then cp books/certificates.json _site/books/c
 
 mkdir -p _site/assets/css _site/assets/js
 cp assets/css/site.css _site/assets/css/site.css
-cp assets/js/site.js _site/assets/js/site.js
+cp assets/js/*.js _site/assets/js/
 
 mkdir -p _site/assets/img
 cp assets/img/*.jpg _site/assets/img/

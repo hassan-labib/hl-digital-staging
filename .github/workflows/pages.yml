@@ -1,4 +1,4 @@
-name: Deploy staging preview
+name: Deploy
 on:
   push:
     branches: [main]
@@ -18,24 +18,16 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build the same artifact production builds
+      - name: Build site
         run: bash .github/scripts/build-site.sh
-      - name: Mark this copy as a preview
-        run: |
-          rm -f _site/CNAME
-          python3 - <<'PY'
-          import glob
-          for p in glob.glob('_site/**/*.html', recursive=True):
-              s = open(p, encoding='utf-8').read()
-              if 'name="robots"' not in s:
-                  s = s.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>', 1)
-                  open(p, 'w', encoding='utf-8').write(s)
-          open('_site/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
-          print('preview marked')
-          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Wait for the Pages artifact to be listed
+        run: sleep 20
       - id: d
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
