@@ -46,8 +46,9 @@ jobs:
           cp quote/index.html _site/quote/index.html
           cp ar/work/index.html _site/ar/work/index.html
           cp ar/quote/index.html _site/ar/quote/index.html
-          mkdir -p _site/support
+          mkdir -p _site/support _site/ar/support
           cp support/index.html _site/support/index.html
+          cp ar/support/index.html _site/ar/support/index.html
           mkdir -p _site/assets/css _site/assets/js
           cp assets/css/site.css _site/assets/css/site.css
           cp assets/js/site.js _site/assets/js/site.js

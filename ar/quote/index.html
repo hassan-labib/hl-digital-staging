@@ -61,10 +61,14 @@
     <div class="field"><label for="q-details">تفاصيل المشروع</label><textarea id="q-details" name="details" required></textarea></div>
     <button class="btn btn--gold" type="submit">ابعت الطلب</button>
     <p class="note">بنرد كل يوم من ١٠ الصبح لـ ٧ بالليل بتوقيت القاهرة. وعرض السعر مجاني.</p>
-    <p class="note" style="color:#ffcf8b">دي النسخة التجريبية: الفورم بيوري رسالة التأكيد بس مش بيبعت حاجة.</p>
+    <p class="note">التوصيل: الطلب بيتسلم لواتساب وفيه كل بياناتك. لو مش عايز تستخدم واتساب، ابعت نفس البيانات على إيميل صفحة التواصل بعد ما يتعمل بريد الأعمال.</p>
   </form>
   <div id="quoteDone" class="alert" hidden>
-    <strong style="display:block;margin-bottom:6px">الفورم شغال</strong>دي النسخة التجريبية: الفورم راجع البيانات بس مفيش حاجة اتبعتت ومحدش استلمها. على الموقع الرسمي نفس الطلب بيوصلنا وبتاخد خطة وسعر.
+    <strong style="display:block;margin-bottom:6px">طلبك جاهز يتبعت</strong>
+    <p style="margin-bottom:12px">دوس على زرار واتساب تحت. الرسالة مكتوبة بكل اللي كتبته؛ دوس إرسال جوه واتساب وتوصل لخط الأعمال ٠١٢٢٢٤٦٢٣٣٢. مفيش حاجة بتتبعت غير لما تدوس إرسال هناك.</p>
+    <a class="btn btn--wa btn--block" id="waSend" href="https://wa.me/201222462332?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AC%D9%8A%D8%AA%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1.%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%3A%20" rel="noopener" target="_blank">ابعتها على واتساب</a>
+    <button class="btn btn--ghost btn--block" id="copyReq" type="button" style="margin-top:10px">انسخ النص بدل كده</button>
+    <p class="note" id="copyOk" hidden style="margin-top:8px">اتنسخ.</p>
   </div>
   </div>
   <aside class="card card--flat" style="padding:clamp(20px,2.4vw,28px)">
@@ -77,6 +81,7 @@
 <script>
 (function(){
   var f=document.getElementById('quoteForm'), done=document.getElementById('quoteDone');
+  var L = {"head": "طلب عرض سعر من الموقع", "name": "الاسم", "email": "الإيميل", "phone": "تليفون/واتساب", "svc": "الخدمة", "budget": "الميزانية", "when": "محتاجه امتى", "details": "التفاصيل"};
   if(!f) return;
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -90,7 +95,23 @@
     if(!mail||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){document.getElementById('q-email').focus();return;}
     if(!phone){document.getElementById('q-phone').focus();return;}
     if(!det){document.getElementById('q-details').focus();return;}
+    var svc=document.getElementById('q-svc').value;
+    var bud=document.getElementById('q-budget').value;
+    var when=document.getElementById('q-when').value.trim();
+    var lines=[L.head,'',L.name+': '+name,L.email+': '+mail,L.phone+': '+phone,L.svc+': '+svc,L.budget+': '+bud];
+    if(when){lines.push(L.when+': '+when);}
+    lines.push('',L.details+': '+det);
+    var msg=lines.join('
+');
+    var base=document.getElementById('waSend').getAttribute('href').split('?')[0];
+    document.getElementById('waSend').setAttribute('href', base+'?text='+encodeURIComponent(msg));
     f.hidden=true; done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'center'});
+    var copyBtn=document.getElementById('copyReq'), copyOk=document.getElementById('copyOk');
+    copyBtn.addEventListener('click', function(){
+      var done2=function(){copyOk.hidden=false;};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done2, done2);}
+      else{var ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);done2();}
+    });
   });
 })();
 </script></main>

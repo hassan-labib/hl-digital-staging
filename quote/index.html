@@ -61,10 +61,14 @@
     <div class="field"><label for="q-details">Project details</label><textarea id="q-details" name="details" required></textarea></div>
     <button class="btn btn--gold" type="submit">Send the request</button>
     <p class="note">We answer every day, 10:00 to 19:00 Cairo time. Nothing is charged for a quote.</p>
-    <p class="note" style="color:#ffcf8b">This is the staging copy: the form shows the confirmation but does not send anything.</p>
+    <p class="note">Delivery: the request is handed to WhatsApp with your details written in. If you would rather not use WhatsApp, email the same details to the address on the contact page once the business mailbox is set up.</p>
   </form>
   <div id="quoteDone" class="alert" hidden>
-    <strong style="display:block;margin-bottom:6px">Form check passed</strong>This is the staging copy: the form validated your details, but nothing was sent and nobody received it. On the live site the same submission reaches us and you get a plan and a price.
+    <strong style="display:block;margin-bottom:6px">Your request is ready to send</strong>
+    <p style="margin-bottom:12px">Press the WhatsApp button below. The message is already written with what you typed; press send in WhatsApp and it reaches the business line at 01222462332. Nothing is sent until you press send there.</p>
+    <a class="btn btn--wa btn--block" id="waSend" href="https://wa.me/201222462332?text=Hi%2C%20I%20found%20your%20website%20and%20I%20would%20like%20a%20quote.%20What%20I%20need%3A%20" rel="noopener" target="_blank">Send it on WhatsApp</a>
+    <button class="btn btn--ghost btn--block" id="copyReq" type="button" style="margin-top:10px">Copy the text instead</button>
+    <p class="note" id="copyOk" hidden style="margin-top:8px">Copied.</p>
   </div>
   </div>
   <aside class="card card--flat" style="padding:clamp(20px,2.4vw,28px)">
@@ -77,6 +81,7 @@
 <script>
 (function(){
   var f=document.getElementById('quoteForm'), done=document.getElementById('quoteDone');
+  var L = {"head": "Quote request from the website", "name": "Name", "email": "Email", "phone": "Phone", "svc": "Service", "budget": "Budget", "when": "Needed by", "details": "Details"};
   if(!f) return;
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -90,7 +95,23 @@
     if(!mail||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){document.getElementById('q-email').focus();return;}
     if(!phone){document.getElementById('q-phone').focus();return;}
     if(!det){document.getElementById('q-details').focus();return;}
+    var svc=document.getElementById('q-svc').value;
+    var bud=document.getElementById('q-budget').value;
+    var when=document.getElementById('q-when').value.trim();
+    var lines=[L.head,'',L.name+': '+name,L.email+': '+mail,L.phone+': '+phone,L.svc+': '+svc,L.budget+': '+bud];
+    if(when){lines.push(L.when+': '+when);}
+    lines.push('',L.details+': '+det);
+    var msg=lines.join('
+');
+    var base=document.getElementById('waSend').getAttribute('href').split('?')[0];
+    document.getElementById('waSend').setAttribute('href', base+'?text='+encodeURIComponent(msg));
     f.hidden=true; done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'center'});
+    var copyBtn=document.getElementById('copyReq'), copyOk=document.getElementById('copyOk');
+    copyBtn.addEventListener('click', function(){
+      var done2=function(){copyOk.hidden=false;};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done2, done2);}
+      else{var ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);done2();}
+    });
   });
 })();
 </script></main>
