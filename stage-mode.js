@@ -45,12 +45,21 @@
   }
 
   // Block real contact routes so a tester never messages a real customer.
-  var BLOCKED = /^(?:https?:)?\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|m\.me|(?:www\.)?messenger\.com|(?:www\.)?payhip\.com)\//i;
+  var BUSINESS_WA = '201222462332';
+  // The business line is allowed (it is Hassan's own number). Placeholder and client numbers are not.
+  var BLOCKED = /^(?:https?:)?\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|m\.me|(?:www\.)?messenger\.com)\//i;
+  function blockedHref(h) {
+    if (!BLOCKED.test(h) && !/^tel:/i.test(h)) return false;
+    var m = h.match(/wa\.me\/(\d+)/i);
+    if (m && m[1] === BUSINESS_WA) return false;
+    if (/m\.me|messenger\.com/i.test(h)) return false;
+    return true;
+  }
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (BLOCKED.test(h) || /^tel:/i.test(h)) {
+    if (blockedHref(h)) {
       e.preventDefault();
       e.stopPropagation();
       toast('Demo copy: this contact link is disabled. Nothing was sent.');

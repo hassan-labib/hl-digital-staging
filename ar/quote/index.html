@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://hassan-labib.github.io/hl-digital-staging/index.html">
 <link rel="alternate" hreflang="ar" href="https://hassan-labib.github.io/hl-digital-staging/ar/index.html">
 <link rel="icon" href="../../logo.svg">
-<link rel="stylesheet" href="../../assets/css/site.css?v=5">
+<link rel="stylesheet" href="../../assets/css/site.css?v=6">
 <script src="../../stage-mode.js"></script>
 </head>
 <body>
@@ -48,6 +48,13 @@
       <div class="field"><label for="q-email">الإيميل</label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
     </div>
     <div class="form__row">
+      <div class="field"><label for="q-phone">تليفون أو واتساب</label><input id="q-phone" name="phone" type="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="q-when">محتاجه امتى؟</label><input id="q-when" name="when" placeholder="e.g. within 2 weeks" autocomplete="off"></div>
+    </div>
+    <div class="field" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label for="q-company">Company</label><input id="q-company" name="company" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="form__row">
       <div class="field"><label for="q-svc">الخدمة</label><select id="q-svc" name="service"><option>إنتاج فيديو بالذكاء الاصطناعي</option><option>إدارة سوشيال ميديا</option><option>موقع أو تطبيق</option><option>تصميم وهوية</option><option>أتمتة بالذكاء الاصطناعي</option><option>تسويق رقمي</option></select></div>
       <div class="field"><label for="q-budget">الميزانية (بالدولار)</label><select id="q-budget" name="budget"><option>أقل من ٥٠٠ دولار</option><option>٥٠٠ - ١٥٠٠ دولار</option><option>١٥٠٠ - ٥٠٠٠ دولار</option><option>٥٠٠٠ - ١٥٠٠٠ دولار</option><option>أكتر من ١٥٠٠٠ دولار</option><option>لسه مش محدد</option></select></div>
     </div>
@@ -63,7 +70,7 @@
   <aside class="card card--flat" style="padding:clamp(20px,2.4vw,28px)">
     <h3 style="font-size:19px;margin-bottom:10px">واتساب</h3>
     <p class="muted" style="font-size:14.5px">بنرد كل يوم من ١٠ الصبح لـ ٧ بالليل بتوقيت القاهرة. وعرض السعر مجاني.</p>
-    <a class="btn btn--wa btn--block" style="margin-top:14px" href="https://wa.me/201000000000" rel="noopener">واتساب</a>
+    <a class="btn btn--wa btn--block" style="margin-top:14px" href="https://wa.me/201222462332" rel="noopener">واتساب</a>
     <a class="btn btn--ghost btn--block" style="margin-top:10px" href="../../index.html#work">شوف الأعمال</a>
   </aside>
 </div></section>
@@ -75,9 +82,13 @@
     e.preventDefault();
     var name=document.getElementById('q-name').value.trim();
     var mail=document.getElementById('q-email').value.trim();
+    var phone=document.getElementById('q-phone').value.trim();
     var det=document.getElementById('q-details').value.trim();
+    var trap=document.getElementById('q-company').value.trim();
+    if(trap){return;}                                  // honeypot: silently ignored
     if(!name){document.getElementById('q-name').focus();return;}
-    if(!mail||mail.indexOf('@')<0){document.getElementById('q-email').focus();return;}
+    if(!mail||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){document.getElementById('q-email').focus();return;}
+    if(!phone){document.getElementById('q-phone').focus();return;}
     if(!det){document.getElementById('q-details').focus();return;}
     f.hidden=true; done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'center'});
   });
@@ -94,7 +105,7 @@
         <p class="muted" style="max-width:34ch">استوديو رقمي في القاهرة بيعمل فيديو ومحتوى ومواقع لعلامات عايزة تبان جدية.</p>
         <p class="muted" style="font-size:13px;margin-top:12px">نسخة تجريبية للمراجعة — ليست الموقع الرسمي.</p>
       </div>
-      <div><h4>الخدمات</h4><a href="../../services/ai-video/index.html">فيديو بالذكاء الاصطناعي</a><a href="../../services/social-media/index.html">إدارة سوشيال ميديا</a><a href="../../services/websites-apps/index.html">مواقع وتطبيقات</a><a href="../../services/design-branding/index.html">تصميم وهوية</a><a href="../../services/ai-automation/index.html">أتمتة وذكاء اصطناعي</a><a href="../../services/digital-marketing/index.html">تسويق رقمي</a></div>
+      <div><h4>الخدمات</h4><a href="../../services/ai-video/index.html">فيديو بالذكاء الاصطناعي</a><a href="../../services/social-media/index.html">إدارة سوشيال ميديا</a><a href="../../services/website-development/index.html">تصميم وتطوير المواقع</a><a href="../../services/mobile-app-development/index.html">تطوير تطبيقات</a><a href="../../services/design-branding/index.html">تصميم وهوية</a><a href="../../services/marketing-automation/index.html">تسويق وأتمتة</a></div>
       <div><h4>الشركة</h4><a href="../../work/">كل الأعمال</a><a href="../../quote/">اطلب عرض سعر</a><a href="#work">أعمالنا</a><a href="#process">طريقة العمل</a><a href="#faq">أسئلة</a><a href="../../support/">متابعة الطلب والدعم</a><a href="#contact">تواصل</a></div>
       <div><h4>روابط</h4><a href="https://www.youtube.com/@HekayatElFawakih" rel="noopener">يوتيوب — مسلسل الكرتون</a><a href="https://www.facebook.com/share/19rsyhPfBF/" rel="noopener">فيسبوك</a><a href="https://www.linkedin.com/company/hassan-labib-digital-services/" rel="noopener">لينكدإن</a><a href="../../books/" rel="noopener">كتب رقمية</a><a href="../../demo/lili/" rel="noopener">نماذج تجريبية</a></div>
     </div>
@@ -107,8 +118,8 @@
 <div class="mobile-bar">
   <a href="#contact">اطلب عرض سعر</a>
   <a href="#work">أعمالنا</a>
-  <a href="https://wa.me/201000000000" rel="noopener">واتساب</a>
+  <a href="https://wa.me/201222462332" rel="noopener">واتساب</a>
 </div>
-<script src="../../assets/js/site.js?v=5"></script>
+<script src="../../assets/js/site.js?v=6"></script>
 </body>
 </html>

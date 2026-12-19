@@ -36,7 +36,7 @@ jobs:
           cp demo/salon-wa/index.html _site/demo/salon-wa/index.html
           mkdir -p _site/demo/lili
           cp demo/lili/index.html _site/demo/lili/index.html
-          for sv in ai-video social-media websites-apps design-branding ai-automation digital-marketing; do
+          for sv in ai-video social-media website-development mobile-app-development design-branding marketing-automation websites-apps ai-automation digital-marketing; do
             mkdir -p _site/services/$sv _site/ar/services/$sv
             cp services/$sv/index.html _site/services/$sv/index.html
             cp ar/services/$sv/index.html _site/ar/services/$sv/index.html
