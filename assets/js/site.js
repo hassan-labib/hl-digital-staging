@@ -13,3 +13,10 @@
     });
   }
 })();
+
+/* PWA: cache shell for offline and install */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
