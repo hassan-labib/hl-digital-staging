@@ -1,4 +1,4 @@
-/* Hassan Labib Digital Services - site styles (staging build) */
+/* Hassan Labib Digital Services - site styles (production build) */
 :root{
   --bg:#070d1c; --bg-2:#0b1426; --panel:#0f1a2e; --panel-2:#132241;
   --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);

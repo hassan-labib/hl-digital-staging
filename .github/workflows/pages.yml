@@ -1,4 +1,4 @@
-name: Deploy staging copy
+name: Deploy staging preview
 on:
   push:
     branches: [main]
@@ -18,79 +18,24 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Decode icons
+      - name: Build the same artifact production builds
+        run: bash .github/scripts/build-site.sh
+      - name: Mark this copy as a preview
         run: |
-          for f in *.png.b64; do base64 -d "$f" > "${f%.b64}"; done
-          mkdir _site
-          cp *.html *.svg *.js *.webmanifest *.png _site/
-          cp robots.txt _site/
-          cp sitemap.xml _site/
-          mkdir -p _site/ar
-          cp ar/index.html _site/ar/index.html
-          mkdir -p _site/hisn-al-muslim/privacy
-          cp hisn-privacy.html _site/hisn-al-muslim/privacy/index.html
-          mkdir -p _site/demo/talha
-          cp demo/talha/index.html _site/demo/talha/index.html
-          mkdir -p _site/demo/maestro
-          cp demo/maestro/index.html _site/demo/maestro/index.html
-          mkdir -p _site/demo/salon-wa
-          cp demo/salon-wa/index.html _site/demo/salon-wa/index.html
-          mkdir -p _site/demo/lili
-          cp demo/lili/index.html _site/demo/lili/index.html
-          for sv in ai-video social-media website-development mobile-app-development design-branding marketing-automation websites-apps ai-automation digital-marketing; do
-            mkdir -p _site/services/$sv _site/ar/services/$sv
-            cp services/$sv/index.html _site/services/$sv/index.html
-            cp ar/services/$sv/index.html _site/ar/services/$sv/index.html
-          done
-          mkdir -p _site/work _site/quote _site/ar/work _site/ar/quote
-          cp work/index.html _site/work/index.html
-          cp quote/index.html _site/quote/index.html
-          cp ar/work/index.html _site/ar/work/index.html
-          cp ar/quote/index.html _site/ar/quote/index.html
-          mkdir -p _site/gallery _site/ar/gallery
-          cp gallery/index.html _site/gallery/index.html
-          cp ar/gallery/index.html _site/ar/gallery/index.html
-          mkdir -p _site/support _site/ar/support
-          cp support/index.html _site/support/index.html
-          cp ar/support/index.html _site/ar/support/index.html
-          mkdir -p _site/assets/css _site/assets/js
-          cp assets/css/site.css _site/assets/css/site.css
-          cp assets/js/site.js _site/assets/js/site.js
-          for pg in about contact privacy terms; do
-            mkdir -p _site/$pg _site/ar/$pg
-            cp $pg/index.html _site/$pg/index.html
-            cp ar/$pg/index.html _site/ar/$pg/index.html
-          done
-          mkdir -p _site/books _site/ar/books
-          cp books/index.html _site/books/index.html
-          cp ar/books/index.html _site/ar/books/index.html
-          cp books/catalog.json _site/books/catalog.json
-          mkdir -p _site/books/covers
-          cp books/covers/Sm7Go.jpg _site/books/covers/Sm7Go.jpg
-          cp books/covers/EHK3T.jpg _site/books/covers/EHK3T.jpg
-          cp books/covers/uftCB.jpg _site/books/covers/uftCB.jpg
-          cp books/covers/JuiSD.jpg _site/books/covers/JuiSD.jpg
-          cp books/covers/rNJe5.jpg _site/books/covers/rNJe5.jpg
-          cp books/covers/tw60r.jpg _site/books/covers/tw60r.jpg
-          cp books/covers/LjeUF.jpg _site/books/covers/LjeUF.jpg
-          cp books/covers/A7YUe.jpg _site/books/covers/A7YUe.jpg
-          cp books/covers/gqnYS.jpg _site/books/covers/gqnYS.jpg
-          cp books/covers/hBY86.jpg _site/books/covers/hBY86.jpg
-          cp books/covers/fnyR9.jpg _site/books/covers/fnyR9.jpg
-          cp books/covers/iqcwT.jpg _site/books/covers/iqcwT.jpg
-          cp books/covers/ZXng0.jpg _site/books/covers/ZXng0.jpg
-          cp books/covers/4rvmV.jpg _site/books/covers/4rvmV.jpg
-          if [ -f books/certificates.json ]; then cp books/certificates.json _site/books/certificates.json; fi
-          cat galpart?.txt | base64 -d | tar xz -C _site
-          ls -la _site
+          rm -f _site/CNAME
+          python3 - <<'PY'
+          import glob
+          for p in glob.glob('_site/**/*.html', recursive=True):
+              s = open(p, encoding='utf-8').read()
+              if 'name="robots"' not in s:
+                  s = s.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>', 1)
+                  open(p, 'w', encoding='utf-8').write(s)
+          open('_site/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
+          print('preview marked')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-          name: github-pages-${{ github.run_attempt }}
-      - name: Wait for the Pages artifact to be listed
-        run: sleep 20
       - id: d
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}

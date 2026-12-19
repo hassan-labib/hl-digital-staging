@@ -1,3 +1,4 @@
-# STAGING COPY - not for search engines
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://hassanlabibdigital.xyz/sitemap-pages.xml

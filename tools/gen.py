@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generator for the Hassan Labib Digital Services staging site (EN primary + AR)."""
-import os, html, urllib.parse
+import os, re, html, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'https://hassan-labib.github.io/hl-digital-staging'
+BASE = 'https://hassanlabibdigital.xyz'
 
 WA = 'https://wa.me/201222462332'
 # Prefilled first message, in the language of the page. The site can prefill the
@@ -20,9 +20,7 @@ YT_ASRAR = 'https://www.youtube.com/@AsrarBetHasal'
 YT_DRL = 'https://www.youtube.com/@DailyRoutineLab'
 LI = 'https://www.linkedin.com/company/hassan-labib-digital-services/'
 
-NOINDEX = ('<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">'
-           '<meta name="googlebot" content="noindex,nofollow">'
-           '<!-- STAGING COPY: not for search engines, not linked from the live site -->')
+NOINDEX = ''
 
 T = {
  'en': {
@@ -84,6 +82,10 @@ def _jsonld(lang, title, desc, canonical_path):
     return '<script type="application/ld+json">' + _json.dumps(payload, ensure_ascii=False) + '</script>\n'
 
 
+def _clean(p):
+    return '' if p == 'index.html' else re.sub(r'(^|/)index\.html$', r'\1', p)
+
+
 def head(lang, depth, title, desc, canonical_path, extra_head='', other_override=None):
     t = T[lang]
     u = up(depth)
@@ -104,19 +106,18 @@ def head(lang, depth, title, desc, canonical_path, extra_head='', other_override
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{BASE}/{canonical_path}">
+<link rel="canonical" href="{BASE}/{_clean(canonical_path)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hassan Labib Digital Services">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{BASE}/{canonical_path}">
+<meta property="og:url" content="{BASE}/{_clean(canonical_path)}">
 <meta property="og:image" content="{BASE}/cover.svg">
 <meta name="theme-color" content="#070d1c">
 <link rel="alternate" hreflang="en" href="{BASE}/{(canonical_path if lang == 'en' else alt_canonical)}">
 <link rel="alternate" hreflang="ar" href="{BASE}/{(alt_canonical if lang == 'en' else canonical_path)}">
 <link rel="icon" href="{u}logo.svg">
 <link rel="stylesheet" href="{u}assets/css/site.css?v=8">
-<script src="{u}stage-mode.js"></script>
 {_jsonld(lang, title, desc, canonical_path)}{extra_head}</head>
 <body>
 <header class="site-header">
