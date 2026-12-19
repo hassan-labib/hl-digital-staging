@@ -31,6 +31,10 @@ for c in books/covers/*.jpg; do cp "$c" _site/books/covers/; done
 cp books/catalog.json _site/books/catalog.json
 if [ -f books/certificates.json ]; then cp books/certificates.json _site/books/certificates.json; fi
 
+mkdir -p _site/admin _site/ar/admin
+cp admin/index.html _site/admin/index.html
+cp ar/admin/index.html _site/ar/admin/index.html
+
 mkdir -p _site/assets/css _site/assets/js
 cp assets/css/site.css _site/assets/css/site.css
 cp assets/js/*.js _site/assets/js/

@@ -576,6 +576,7 @@
   function init() {
     buildClient();
     bindAdminTrigger();
+    if (document.body.getAttribute('data-admin') === '1') { view = 'list'; draw(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
