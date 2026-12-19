@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://hassan-labib.github.io/hl-digital-staging/quote/index.html">
 <link rel="alternate" hreflang="ar" href="https://hassan-labib.github.io/hl-digital-staging/ar/quote/index.html">
 <link rel="icon" href="../../logo.svg">
-<link rel="stylesheet" href="../../assets/css/site.css?v=7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=8">
 <script src="../../stage-mode.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "اطلب عرض سعر", "description": "قولنا محتاج إيه وخد خطة وسعر للشغل ده. الاسم والإيميل والخدمة والميزانية والتفاصيل.", "url": "https://hassanlabibdigital.xyz/ar/quote/index.html", "inLanguage": "ar", "isPartOf": {"@id": "https://hassanlabibdigital.xyz/#org"}}]}</script>
 </head>
@@ -106,7 +106,9 @@
     var msg=lines.join(String.fromCharCode(10));
     var base=document.getElementById('waSend').getAttribute('href').split('?')[0];
     document.getElementById('waSend').setAttribute('href', base+'?text='+encodeURIComponent(msg));
-    f.hidden=true; done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'center'});
+    f.hidden=true; done.hidden=false;
+    var top=done.getBoundingClientRect().top+window.pageYOffset-118;
+    window.scrollTo({top:top<0?0:top,behavior:'smooth'});
     var copyBtn=document.getElementById('copyReq'), copyOk=document.getElementById('copyOk');
     copyBtn.addEventListener('click', function(){
       var done2=function(){copyOk.hidden=false;};
