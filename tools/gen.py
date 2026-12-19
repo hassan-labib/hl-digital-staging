@@ -892,6 +892,64 @@ def render_doc(lang, key):
 
 CAT_MAP = {'color': 'coloring', 'tota-color': 'coloring', 'stories': 'stories', 'tota-story': 'series', 'work': 'educational'}
 
+COVER_DIR = os.path.join(ROOT, 'books', 'covers')
+COVER_EXTS = ('.webp', '.jpg', '.jpeg', '.png')
+
+
+def payhip_id(url):
+    return (url or '').rstrip('/').split('/')[-1]
+
+
+def cover_file(url):
+    """Cover is found by Payhip id, one file per book, never by category."""
+    pid = payhip_id(url)
+    for ext in COVER_EXTS:
+        if pid and os.path.isfile(os.path.join(COVER_DIR, pid + ext)):
+            return pid + ext
+    return None
+
+
+def validate_covers(items):
+    """Fail the build rather than render a broken or mismatched cover."""
+    if not os.path.isdir(COVER_DIR):
+        return 0
+    ids = {payhip_id(i.get('url', '')) for i in items}
+    problems = []
+    found = 0
+    for name in sorted(os.listdir(COVER_DIR)):
+        path = os.path.join(COVER_DIR, name)
+        if os.path.isdir(path) or name.startswith('.'):
+            continue
+        stem, ext = os.path.splitext(name)
+        if ext.lower() not in COVER_EXTS:
+            problems.append('%s: extension not allowed (%s)' % (name, ', '.join(COVER_EXTS)))
+        elif os.path.getsize(path) == 0:
+            problems.append('%s: empty file' % name)
+        elif stem not in ids:
+            problems.append('%s: no catalogue entry with Payhip id %s' % (name, stem))
+        else:
+            found += 1
+    if problems:
+        raise SystemExit('cover check failed:\n  ' + '\n  '.join(problems))
+    return found
+
+
+def book_card(b, u, lang):
+    cover = cover_file(b.get('url', ''))
+    img = ''
+    if cover:
+        img = ('<img src="%sbooks/covers/%s" alt="" loading="lazy" '
+               'style="display:block;width:100%%;aspect-ratio:3/4;object-fit:cover;'
+               'border-radius:10px;margin-bottom:10px">' % (u, cover))
+    foot = 'Buy' if lang == 'en' else 'اشتري'
+    return ('<a class="card card--flat card--mini book" href="%s" rel="noopener" target="_blank">%s'
+            '<h4 style="font-size:17px;margin-bottom:4px">%s</h4>'
+            '<p class="muted" style="font-size:14px">%s</p>'
+            '<span class="card__foot">%s \u2192</span></a>'
+            % (b["url"], img, b["title"], b.get("subtitle", ""), foot))
+
+
+
 def render_books(lang):
     data = BOOKS[lang]
     depth = 1 if lang == 'en' else 2
@@ -912,12 +970,7 @@ def render_books(lang):
     for slug, title, desc in data['categories']:
         books = by_cat.get(slug, [])
         if books:
-            cards = ''.join(
-                f'<a class="card card--flat card--mini book" href="{b["url"]}" rel="noopener" target="_blank">'
-                f'<h4 style="font-size:17px;margin-bottom:4px">{b["title"]}</h4>'
-                f'<p class="muted" style="font-size:14px">{b.get("subtitle","")}</p>'
-                f'<span class="card__foot">{"Buy" if lang=="en" else "اشتري"} →</span></a>'
-                for b in books)
+            cards = ''.join(book_card(b, u, lang) for b in books)
             grid = f'<div class="grid grid--3" style="margin-top:14px">{cards}</div>'
         else:
             grid = f'<p class="note" style="margin-top:10px">{data["empty"]}</p>'
@@ -1067,6 +1120,9 @@ def render_sitemap():
 
 
 if __name__ == '__main__':
+    # Pre-flight: refuse to write anything if a cover file is missing, empty,
+    # of the wrong type, or named for a book that is not in the catalogue.
+    validate_covers(_json.load(open(os.path.join(ROOT, 'books', 'catalog.json'), encoding='utf-8')))
     write('index.html', render_home('en'))
     write('ar/index.html', render_home('ar'))
     render_all_services()
