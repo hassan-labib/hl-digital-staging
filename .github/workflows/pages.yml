@@ -51,8 +51,14 @@ jobs:
           mkdir -p _site/assets/css _site/assets/js
           cp assets/css/site.css _site/assets/css/site.css
           cp assets/js/site.js _site/assets/js/site.js
-          mkdir -p _site/books
+          for pg in about contact privacy terms; do
+            mkdir -p _site/$pg _site/ar/$pg
+            cp $pg/index.html _site/$pg/index.html
+            cp ar/$pg/index.html _site/ar/$pg/index.html
+          done
+          mkdir -p _site/books _site/ar/books
           cp books/index.html _site/books/index.html
+          cp ar/books/index.html _site/ar/books/index.html
           cp books/catalog.json _site/books/catalog.json
           if [ -f books/certificates.json ]; then cp books/certificates.json _site/books/certificates.json; fi
           cat galpart?.txt | base64 -d | tar xz -C _site
