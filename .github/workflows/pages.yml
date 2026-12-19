@@ -46,6 +46,9 @@ jobs:
           cp quote/index.html _site/quote/index.html
           cp ar/work/index.html _site/ar/work/index.html
           cp ar/quote/index.html _site/ar/quote/index.html
+          mkdir -p _site/gallery _site/ar/gallery
+          cp gallery/index.html _site/gallery/index.html
+          cp ar/gallery/index.html _site/ar/gallery/index.html
           mkdir -p _site/support _site/ar/support
           cp support/index.html _site/support/index.html
           cp ar/support/index.html _site/ar/support/index.html

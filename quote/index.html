@@ -101,8 +101,7 @@
     var lines=[L.head,'',L.name+': '+name,L.email+': '+mail,L.phone+': '+phone,L.svc+': '+svc,L.budget+': '+bud];
     if(when){lines.push(L.when+': '+when);}
     lines.push('',L.details+': '+det);
-    var msg=lines.join('
-');
+    var msg=lines.join(String.fromCharCode(10));
     var base=document.getElementById('waSend').getAttribute('href').split('?')[0];
     document.getElementById('waSend').setAttribute('href', base+'?text='+encodeURIComponent(msg));
     f.hidden=true; done.hidden=false; done.scrollIntoView({behavior:'smooth',block:'center'});
