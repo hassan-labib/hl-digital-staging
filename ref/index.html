@@ -215,7 +215,7 @@
     $('s-deals').textContent = money(stats.deals);
     $('s-paid').textContent = money(stats.paid_deals);
     var earned = Number(stats.credited || 0) + Number(stats.team_credited || 0);
-    var avail = Number(stats.available || 0);
+    var avail = Math.max(0, Number(stats.available || 0));
     $('s-balance').textContent = money(earned);
     $('s-earned').textContent = money(earned);
     $('s-avail2').textContent = money(avail);
