@@ -151,6 +151,39 @@
       o.appendChild(tr);
     });
 
+    /* tickets */
+    var tk = $('ticketTable');
+    if (tk) {
+      tk.innerHTML = '';
+      tk.appendChild(row(['المُحيل', 'الموبايل', 'الموضوع', 'الرسالة', 'الرصيد', 'الحالة', 'الرد']));
+      var tks = data.tickets || [];
+      if (!tks.length) { var trk = el('tr'); var tdk = el('td', 'ra-muted', 'مفيش تذاكر.'); tdk.colSpan = 7; trk.appendChild(tdk); tk.appendChild(trk); }
+      tks.forEach(function (k) {
+        var tr = el('tr');
+        tr.appendChild(el('td', null, k.name || k.username));
+        tr.appendChild(el('td', null, k.phone || ''));
+        tr.appendChild(el('td', null, k.subject));
+        var bd = el('td', 'ra-muted', k.body); bd.style.maxWidth = '280px'; tr.appendChild(bd);
+        tr.appendChild(el('td', null, money(k.available)));
+        var st = el('td'); st.appendChild(pill(k.status === 'answered' ? 'paid' : 'pending')); 
+        st.firstChild.textContent = k.status === 'answered' ? 'اترد عليها' : 'مفتوحة';
+        tr.appendChild(st);
+        var rp = el('td'); var inp2 = document.createElement('input');
+        inp2.type = 'text'; inp2.value = k.reply || ''; inp2.placeholder = 'اكتب الرد';
+        inp2.style.width = '220px'; inp2.style.padding = '7px 9px'; inp2.style.borderRadius = '8px';
+        inp2.style.border = '1px solid var(--line-2)'; inp2.style.background = 'rgba(255,255,255,.03)';
+        inp2.style.color = 'var(--ink)'; inp2.style.font = 'inherit';
+        var sb = el('button', 'btn btn--gold btn--sm', 'رد'); sb.type = 'button';
+        sb.style.marginInlineStart = '6px';
+        sb.onclick = function () {
+          sb.disabled = true;
+          rpc('admin_reply_ticket', { p_id: k.id, p_reply: inp2.value }).then(load).catch(function () { sb.disabled = false; });
+        };
+        rp.appendChild(inp2); rp.appendChild(sb); tr.appendChild(rp);
+        tk.appendChild(tr);
+      });
+    }
+
     /* referrers */
     var r = $('refTable'); r.innerHTML = '';
     r.appendChild(row(['الاسم', 'اللينك', 'الموبايل', 'الاستلام', 'جابه', 'زوار', 'صفقات', 'محسوب', 'فريقه', 'متاح', '']));
