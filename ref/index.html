@@ -169,6 +169,18 @@
       <ul class="rf-list" id="d-team"><li><span class="muted">لسه مفيش حد في فريقك.</span></li></ul>
     </div>
 
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="font-size:19px;margin-bottom:6px">كلّمنا</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:10px">أي مشكلة أو تأخير في تحويل أو صفقة — اكتبها هنا، وهنرد عليك في نفس الصفحة.</p>
+      <form id="ticketForm" class="form" novalidate>
+        <div class="field"><label for="t-subject">الموضوع</label><input id="t-subject" maxlength="120" placeholder="مثال: تحويل متأخر"></div>
+        <div class="field"><label for="t-body">الرسالة</label><textarea id="t-body" rows="3" maxlength="1500"></textarea></div>
+        <button class="btn btn--ghost btn--sm" type="submit" id="t-btn">ابعت التذكرة</button>
+        <p class="rf-msg" id="t-msg"></p>
+      </form>
+      <ul class="rf-list" id="d-tickets"><li><span class="muted">مفيش تذاكر.</span></li></ul>
+    </div>
+
     <div class="rf-row">
       <div class="card">
         <h3 style="font-size:17px;margin-bottom:6px">آخر الصفقات</h3>
@@ -301,7 +313,7 @@
     user = u; key = k;
     R.store('hl-ref-user', u);
     if (k) R.store('hl-ref-key', k); else R.store('hl-ref-key', '');
-    loadStats().then(loadPayout).catch(function () { show('regCard'); });
+    loadStats().then(loadPayout).then(loadTickets).catch(function () { show('regCard'); });
   }
 
   /* ---- register ---- */
@@ -393,9 +405,47 @@
     }).catch(function () { b.disabled = false; msg($('moneyMsg'), 'مشكلة في الاتصال، جرّب تاني.'); });
   };
 
+  /* ---- support tickets ---- */
+  function loadTickets() {
+    if (!key) { $('d-tickets').innerHTML = '<li><span class="muted">ادخل بالكود عشان تشوف تذاكرك.</span></li>'; return; }
+    api('referral_my_tickets', { p_username: user, p_key: key }).then(function (d) {
+      var box = $('d-tickets'); box.innerHTML = '';
+      var list = (d && d.ok && d.tickets) || [];
+      if (!list.length) { box.innerHTML = '<li><span class="muted">مفيش تذاكر.</span></li>'; return; }
+      list.forEach(function (t) {
+        var li = document.createElement('li');
+        li.style.display = 'block';
+        var st = t.status === 'answered' ? 'اترد عليها' : 'مفتوحة';
+        var html = '<div><b>' + t.subject + '</b> <span class="rf-badge">' + st + '</span></div>' +
+                   '<div class="muted" style="font-size:13px;margin-top:4px">' + t.body + '</div>';
+        if (t.reply) html += '<div style="margin-top:6px"><b>رد الاستوديو:</b> ' + t.reply + '</div>';
+        li.innerHTML = html;
+        box.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+  $('ticketForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!key) return msg($('t-msg'), 'محتاج تدخل بالكود الأول.');
+    var sub = $('t-subject').value.trim(), body = $('t-body').value.trim();
+    if (sub.length < 2) return msg($('t-msg'), 'اكتب الموضوع.');
+    if (body.length < 2) return msg($('t-msg'), 'اكتب الرسالة.');
+    $('t-btn').disabled = true;
+    api('referral_new_ticket', { p_username: user, p_key: key, p_subject: sub, p_body: body }).then(function (d) {
+      $('t-btn').disabled = false;
+      if (!d || !d.ok) {
+        var E = { limit: 'عندك ٥ تذاكر في اليوم — استنى شوية.', subject: 'الموضوع قصير أوي.', body: 'الرسالة قصيرة أوي.', key: 'محتاج تدخل بالكود.' };
+        return msg($('t-msg'), E[d && d.error] || 'مش قادر أبعت التذكرة.');
+      }
+      $('t-subject').value = ''; $('t-body').value = '';
+      msg($('t-msg'), 'وصلت. هنرد عليك هنا.', true);
+      loadTickets();
+    }).catch(function () { $('t-btn').disabled = false; msg($('t-msg'), 'مشكلة في الاتصال.'); });
+  });
+
   /* ---- boot ---- */
   if (user) {
-    loadStats().then(loadPayout).catch(function () {
+    loadStats().then(loadPayout).then(loadTickets).catch(function () {
       R.store('hl-ref-user', null); R.store('hl-ref-key', null); user = ''; key = '';
       show('regCard');
     });
