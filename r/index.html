@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامج الإحالات | حسن لبيب للخدمات الرقمية</title>
+<meta name="description" content="برنامج إحالات حسن لبيب للخدمات الرقمية: لينك خاص لكل مُحيل، و١٠٪ من قيمة أي شغل بحد أدنى ٥٠ جنيه، بتتحسب لما العميل يدفع.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#070d1c">
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../assets/css/site.css?v=12">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../index.html">
+      <img src="../logo.svg" alt="">
+      <span><b>حسن لبيب</b><span>خدمات رقمية</span></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#services">الخدمات</a><a href="../work/index.html">أعمالنا</a><a href="../about/index.html">من نحن</a><a href="../books/index.html">كتبنا</a><a href="../contact/index.html">تواصل</a></nav>
+    <div class="header-actions">
+      <a class="btn btn--gold btn--sm" href="../quote/index.html">اطلب عرض سعر</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">برنامج الإحالات</p>
+  <h1>خد لينك، واكسب من كل شغل ييجي منه</h1>
+  <p class="lead">١٠٪ من قيمة أي شغل، بحد أدنى ٥٠ جنيه. الرصيد بيتحسب لما العميل يدفع، والتحويل من ١٠ الصبح لـ١٠ بالليل.</p>
+</div></section>
+
+<section class="section"><div class="wrap" style="max-width:760px">
+
+  <div class="card" id="invite" hidden style="margin-bottom:18px">
+    <p class="eyebrow">دعوة من مُحيل</p>
+    <h2 style="font-size:clamp(22px,3vw,30px);margin:8px 0 10px">أنت جاي من عند <span id="r-name">مُحيل</span></h2>
+    <p class="muted" style="margin-bottom:16px">أي شغل تطلبه من اللينك ده بيتسجل إن <b id="r-name2">المُحيل</b> هو اللي جابك. السعر ما بيتغيرش عليك خالص — مكافأته بتيجي من الاستوديو لما تدفع.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn--gold" id="r-quote" href="../quote/index.html">اطلب عرض سعر</a>
+      <a class="btn btn--wa" id="r-wa" href="https://wa.me/201222462332" rel="noopener">كلمنا على واتساب</a>
+    </div>
+    <p class="note" style="margin-top:14px">الكود اتسجل على الجهاز ده، وهيتحط مع طلبك أوتوماتيك.</p>
+  </div>
+
+  <div class="card" id="join">
+    <h2 style="font-size:clamp(20px,2.6vw,26px);margin-bottom:10px">عايز تكسب من ورا الإحالات؟</h2>
+    <p class="muted" style="margin-bottom:14px">سجّل مرة واحدة، خد لينكك، وشاركه مع اللي محتاج موقع أو فيديو أو تصميم أو إدارة صفحة. كل عميل يشتري شغل بيجيبلك <b>١٠٪ من قيمة الشغل</b> (بحد أدنى ٥٠ جنيه).</p>
+    <ul class="muted" style="margin:0 0 16px;padding-inline-start:20px;line-height:1.9">
+      <li>الرصيد بيتحسب <b>لما العميل يدفع</b> — مش عند التسليم.</li>
+      <li>التحويل من <b>١٠ الصبح لـ١٠ بالليل</b>، في دقايق. أي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</li>
+      <li>حساب واحد لكل شخص، وممنوع تجيب نفسك.</li>
+      <li>ممنوع السبام في الجروبات والرسايل الجماعية.</li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn--gold" href="../ref/index.html">سجّل كمُحيل</a>
+      <a class="btn btn--ghost" href="../ref/terms/index.html">شروط البرنامج</a>
+    </div>
+  </div>
+
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="footer__bottom">
+    <span>© 2026 Hassan Labib Digital Services. جميع الحقوق محفوظة.</span>
+    <span>القاهرة، مصر · <a href="../ref/index.html">صفحة المُحيل</a> · <a href="../ref/terms/index.html">الشروط</a></span>
+  </div></div>
+</footer>
+
+<script src="../assets/js/referral.js"></script>
+<script>
+(function(){
+  var R = window.HLRef;
+  var u = '';
+  try { u = (new URLSearchParams(location.search).get('u') || '').trim().toLowerCase(); } catch (e) {}
+  if (!/^[a-z0-9][a-z0-9_-]{2,19}$/.test(u)) { u = ''; }
+  if (!u) return;
+  R.setRef(u);
+  R.api('referral_click', { p_username: u, p_device: R.device() }).catch(function(){});
+  R.api('referral_stats', { p_username: u }).then(function (d) {
+    var name = (d && d.ok && d.name) ? d.name : u;
+    document.getElementById('r-name').textContent = name;
+    document.getElementById('r-name2').textContent = name;
+    document.getElementById('invite').hidden = false;
+    document.getElementById('join').hidden = true;
+    document.getElementById('r-wa').href = R.wa('أهلاً، جيت من لينك ' + name + ' (كود الإحالة: ' + u + '). عايز أعرف تفاصيل الشغل.');
+    document.title = 'دعوة من ' + name + ' | حسن لبيب للخدمات الرقمية';
+  }).catch(function () {
+    document.getElementById('r-name').textContent = u;
+    document.getElementById('r-name2').textContent = u;
+    document.getElementById('invite').hidden = false;
+    document.getElementById('join').hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
