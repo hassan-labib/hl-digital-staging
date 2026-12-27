@@ -46,7 +46,7 @@
   <p class="eyebrow">برنامج الإحالات</p>
   <h1>صفحة المُحيل</h1>
   <p class="lead">لينكك، عدد اللي دخلوا منه، الصفقات، والرصيد. ١٠٪ من قيمة أي شغل بحد أدنى ٥٠ جنيه، وبتتحسب لما العميل يدفع.</p>
-  <p class="note" style="margin-top:10px">التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق. أي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
+  <p class="note" style="margin-top:10px">الرصيد بيتحرر بعد <b>٧ أيام</b> من يوم ما العميل يدفع (لو حصل استرجاع في المدة دي، العمولة بتتلغي). التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق، وأي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
 </div></section>
 
 <section class="section"><div class="wrap" style="max-width:900px">
@@ -144,7 +144,7 @@
           <button class="btn btn--gold btn--sm" type="button" id="btnWithdraw">اطلب تحويل</button>
         </div>
       </div>
-      <p class="note" style="margin-top:12px">التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق. أي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
+      <p class="note" style="margin-top:12px">العمولة بتتحرر بعد <b>٧ أيام</b> من يوم ما العميل يدفع؛ لو حصل استرجاع في المدة دي بتتلغي. التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق، وأي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
       <p class="rf-msg" id="moneyMsg"></p>
     </div>
 
@@ -229,7 +229,9 @@
         p.appendChild(li);
       });
     }
+    var locked = Math.max(0, (Number(stats.credited) + Number(stats.team_credited)) - (Number(stats.unlocked || 0) + Number(stats.team_unlocked || 0)));
     $('d-money').textContent = 'شغلك: ' + money(stats.credited) + ' جنيه · فريقك: ' + money(stats.team_credited) +
+      ' جنيه · لسه بيتحرر (' + (stats.hold_days || 7) + ' يوم): ' + money(locked) +
       ' جنيه · اتحوّل أو قيد التحويل: ' + money(stats.withdrawn) + ' جنيه · المتاح: ' + money(stats.available) + ' جنيه';
   }
 
