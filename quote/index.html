@@ -21,12 +21,18 @@
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#070d1c">
 <link rel="alternate" hreflang="en" href="https://hassanlabibdigital.xyz/quote/">
+<link rel="alternate" hreflang="x-default" href="https://hassanlabibdigital.xyz/quote/">
 <link rel="alternate" hreflang="ar" href="https://hassanlabibdigital.xyz/ar/quote/">
 <link rel="icon" href="../logo.svg">
-<link rel="stylesheet" href="../assets/css/site.css?v=8">
+<link rel="stylesheet" href="../assets/css/site.css?v=11">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Get a free quote", "description": "Tell us what you need and get a plan and a price for that job. Name, email, service, budget and details.", "url": "https://hassanlabibdigital.xyz/quote/", "inLanguage": "en", "isPartOf": {"@id": "https://hassanlabibdigital.xyz/#org"}}]}</script>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P9CTQEC296"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P9CTQEC296');</script>
+<meta name="google-site-verification" content="RZB0WWCZCblM7_p87HAwWiHXmnd0pJQuVet0aZgTwh4">
 </head>
 <body>
 <header class="site-header">
@@ -35,7 +41,7 @@
       <img src="../logo.svg" alt="">
       <span><b>Hassan Labib</b><span>Digital Services</span></span>
     </a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#services">Services</a><a href="../work/index.html">Work</a><a href="../about/index.html">About</a><a href="../books/index.html">Books</a><a href="../contact/index.html">Contact</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../index.html#services">Services</a><a href="../work/index.html">Work</a><a href="../about/index.html">About</a><a href="../books/index.html">Books</a><a href="../shuayla/index.html">Publishing</a><a href="../contact/index.html">Contact</a></nav>
     <div class="header-actions">
       <a class="lang" href="../ar/quote/index.html">العربية</a>
       <a class="btn btn--gold btn--sm" href="../quote/index.html">Get a free quote</a>
@@ -43,7 +49,7 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
   </div>
   <div class="mobile-menu" id="mobileMenu" data-open="false">
-    <ul><li><a href="../index.html#services">Services</a></li><li><a href="../work/index.html">Work</a></li><li><a href="../about/index.html">About</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../contact/index.html">Contact</a></li><li><a href="../ar/quote/index.html">العربية</a></li></ul>
+    <ul><li><a href="../index.html#services">Services</a></li><li><a href="../work/index.html">Work</a></li><li><a href="../about/index.html">About</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../shuayla/index.html">Publishing</a></li><li><a href="../contact/index.html">Contact</a></li><li><a href="../ar/quote/index.html">العربية</a></li></ul>
   </div>
 </header>
 <main id="main">
@@ -64,66 +70,179 @@
       <label for="q-company">Company</label><input id="q-company" name="company" tabindex="-1" autocomplete="off">
     </div>
     <div class="form__row">
-      <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service"><option>AI video production</option><option>Social media management</option><option>Website development</option><option>Mobile app development</option><option>Design &amp; branding</option><option>Marketing &amp; automation</option></select></div>
-      <div class="field"><label for="q-budget">Budget range (USD)</label><select id="q-budget" name="budget"><option>Under $500</option><option>$500 - $1,500</option><option>$1,500 - $5,000</option><option>$5,000 - $15,000</option><option>Over $15,000</option><option>Not sure yet</option></select></div>
+      <div class="field"><label for="q-svc">Service</label><select id="q-svc" name="service"><option>Video production</option><option>Social media management</option><option>Website development</option><option>App development</option><option>Design &amp; identity</option><option>Digital marketing</option></select></div>
+      <div class="field"><label for="q-cur">Currency</label><select id="q-cur" name="currency"><option value="USD">USD — US dollar</option><option value="EGP">EGP — Egyptian pound</option></select></div>
     </div>
+    <div class="field"><label for="q-budget">Budget range</label><select id="q-budget" name="budget"></select><span class="note" style="margin-top:6px">Choose the currency you think in; the ranges change with it.</span></div>
     <div class="field"><label for="q-details">Project details</label><textarea id="q-details" name="details" required></textarea></div>
-    <button class="btn btn--gold" type="submit">Send the request</button>
+    <div class="field" id="q-turnstile" style="margin:2px 0 6px">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG3rqjgFwbCtc6-g" data-theme="dark" data-language="en" data-callback="qTsOk" data-expired-callback="qTsExpired" data-error-callback="qTsExpired"></div>
+    </div>
+    <button class="btn btn--gold" type="submit" id="q-submit">Send the request</button>
+    <p class="note" id="q-err" hidden style="color:#ffb3b3;margin-top:10px"></p>
     <p class="note">We answer every day, 10:00 to 19:00 Cairo time. Nothing is charged for a quote.</p>
-    <p class="note">Delivery: the request is handed to WhatsApp with your details written in, because the studio has no email inbox on this site yet.</p>
+    <p class="note">Delivery: your request goes straight to the studio inbox and our request log, and you get a reference number on screen. We reply by email, usually within one working day.</p>
   </form>
-  <div id="quoteDone" class="alert" hidden>
-    <strong style="display:block;margin-bottom:6px">Your request is ready to send</strong>
-    <p style="margin-bottom:12px">Press the WhatsApp button below. The message is already written with what you typed; press send in WhatsApp and it reaches the business line at 01222462332. Nothing is sent until you press send there.</p>
-    <a class="btn btn--wa btn--block" id="waSend" href="https://wa.me/201222462332?text=Hi%2C%20I%20found%20your%20website%20and%20I%20would%20like%20a%20quote.%20What%20I%20need%3A%20" rel="noopener" target="_blank">Send it on WhatsApp</a>
-    <a class="btn btn--ghost btn--block" id="mailSend" href="mailto:hassanlabibdigitalservices@gmail.com" style="margin-top:10px">Send it by email instead</a>
-    <button class="btn btn--ghost btn--block" id="copyReq" type="button" style="margin-top:10px">Copy the text instead</button>
-    <p class="note" id="copyOk" hidden style="margin-top:8px">Copied.</p>
-</div>
+  <div id="quoteDone" class="alert" hidden aria-live="polite">
+    <strong style="display:block;margin-bottom:6px">Request received</strong>
+    <p style="margin-bottom:10px">Your reference is <b id="q-ref"></b>. We have your details and will reply to the email you gave us, usually within one working day.</p>
+    <p class="note">Nothing else is needed from you. To add something, reply to our email or message the studio on WhatsApp.</p>
+    <a class="btn btn--wa btn--block" id="waSend2" href="https://wa.me/201222462332?text=Hi%2C%20I%20found%20your%20website%20and%20I%20would%20like%20a%20quote.%20What%20I%20need%3A%20" rel="noopener" target="_blank" style="margin-top:12px">Message the studio on WhatsApp</a>
+  </div>
+  <div id="quoteFail" class="alert" hidden aria-live="polite">
+    <strong style="display:block;margin-bottom:6px">The request did not go through</strong>
+    <p style="margin-bottom:12px" id="q-failMsg">Something went wrong on our side. Your details are still in the form.</p>
+    <button class="btn btn--ghost btn--block" id="q-retry" type="button" style="margin-bottom:10px">Try again</button>
+    <a class="btn btn--wa btn--block" id="waSend" href="https://wa.me/201222462332?text=Hi%2C%20I%20found%20your%20website%20and%20I%20would%20like%20a%20quote.%20What%20I%20need%3A%20" rel="noopener" target="_blank">Send it on WhatsApp instead</a>
+  </div>
   </div>
   <aside class="card card--flat" style="padding:clamp(20px,2.4vw,28px)">
     <h3 style="font-size:19px;margin-bottom:10px">WhatsApp</h3>
     <p class="muted" style="font-size:14.5px">We answer every day, 10:00 to 19:00 Cairo time. Nothing is charged for a quote.</p>
     <a class="btn btn--wa btn--block" style="margin-top:14px" href="https://wa.me/201222462332?text=Hi%2C%20I%20found%20your%20website%20and%20I%20would%20like%20a%20quote.%20What%20I%20need%3A%20" rel="noopener">WhatsApp</a>
+    <a class="btn btn--ghost btn--block" style="margin-top:10px" href="tel:+201222462332">Call us</a>
     <a class="btn btn--ghost btn--block" style="margin-top:10px" href="../index.html#work">See the work</a>
   </aside>
 </div></section>
+<script src="../assets/js/referral.js"></script>
 <script>
 (function(){
-  var f=document.getElementById('quoteForm'), done=document.getElementById('quoteDone');
-  var L = {"head": "Quote request from the website", "name": "Name", "email": "Email", "phone": "Phone", "svc": "Service", "budget": "Budget", "when": "Needed by", "details": "Details"};
+  var WORKER = 'https://hl-quote.hassanlabibdigitalservices.workers.dev/';
+  var FORM_TOKEN = 'hlq-7ca1461e98b0f574';
+  var WA = 'https://wa.me/201222462332?text=';
+  var f = document.getElementById('quoteForm');
   if(!f) return;
+  var done = document.getElementById('quoteDone');
+  var fail = document.getElementById('quoteFail');
+  var btn = document.getElementById('q-submit');
+  var errEl = document.getElementById('q-err');
+  var t0 = Date.now();
+  var tsToken = '';
+
+  window.qTsOk = function(t){ tsToken = t || ''; };
+  window.qTsExpired = function(){ tsToken = ''; };
+
+  var BUDGETS = {
+    USD: [['Under $500','USD under 500'],['$500 - $1,500','USD 500 - 1,500'],['$1,500 - $5,000','USD 1,500 - 5,000'],['$5,000 - $15,000','USD 5,000 - 15,000'],['Over $15,000','USD over 15,000']],
+    EGP: [['Under EGP 15,000','EGP under 15,000'],['EGP 15,000 - 45,000','EGP 15,000 - 45,000'],['EGP 45,000 - 150,000','EGP 45,000 - 150,000'],['EGP 150,000 - 450,000','EGP 150,000 - 450,000'],['Over EGP 450,000','EGP over 450,000']]
+  };
+  var NOT_SURE = 'Not sure yet';
+  function fillBudgets(cur){
+    var sel = document.getElementById('q-budget');
+    if(!sel) return;
+    var prev = sel.value;
+    sel.innerHTML = '';
+    (BUDGETS[cur] || BUDGETS.USD).forEach(function(pair){
+      var op = document.createElement('option');
+      op.value = pair[1];
+      op.textContent = pair[0];
+      sel.appendChild(op);
+    });
+    var ns = document.createElement('option');
+    ns.value = NOT_SURE;
+    ns.textContent = NOT_SURE;
+    sel.appendChild(ns);
+    if(prev && [].some.call(sel.options, function(o){ return o.value === prev; })){ sel.value = prev; }
+    if(sel.selectedIndex < 0 && sel.options.length){ sel.selectedIndex = 0; }
+  }
+
+  var curSel = document.getElementById('q-cur');
+  if(curSel){
+    fillBudgets(curSel.value);
+    curSel.addEventListener('change', function(){ fillBudgets(curSel.value); });
+  }
+
+  function g(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
+  function setErr(msg){
+    if(!msg){ errEl.hidden = true; errEl.textContent = ''; return; }
+    errEl.textContent = msg; errEl.hidden = false;
+  }
+  function jump(el){
+    if(!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 118;
+    window.scrollTo({top: top < 0 ? 0 : top, behavior: 'smooth'});
+  }
+  function msgText(o){
+    var L = ['Quote request from the website','','Name: '+o.name,'Email: '+o.email,'Phone: '+o.phone,'Service: '+o.service,'Budget: '+o.budget];
+    if(o.when){ L.push('Needed by: '+o.when); }
+    var rf = (window.HLRef && HLRef.getRef()) || '';
+    if(rf){ L.push('Referral: '+rf); }
+    L.push('','Details: '+o.details);
+    return L.join(String.fromCharCode(10));
+  }
+  function busy(on){
+    btn.disabled = !!on;
+    btn.textContent = on ? 'Sending...' : 'Send the request';
+  }
+  function resetWidget(){
+    tsToken = '';
+    if(window.turnstile){
+      try { turnstile.reset(document.querySelector('#q-turnstile .cf-turnstile')); } catch(e){}
+    }
+  }
+  function showFail(msg, o){
+    document.getElementById('q-failMsg').textContent = msg;
+    var wa = document.getElementById('waSend');
+    if(wa && o){ wa.setAttribute('href', WA + encodeURIComponent(msgText(o))); }
+    fail.hidden = false; done.hidden = true; f.hidden = false;
+    jump(fail);
+  }
+  document.getElementById('q-retry').addEventListener('click', function(){
+    fail.hidden = true; f.hidden = false; setErr(''); jump(f);
+  });
+
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var name=document.getElementById('q-name').value.trim();
-    var mail=document.getElementById('q-email').value.trim();
-    var phone=document.getElementById('q-phone').value.trim();
-    var det=document.getElementById('q-details').value.trim();
-    var trap=document.getElementById('q-company').value.trim();
-    if(trap){return;}                                  // honeypot: silently ignored
-    if(!name){document.getElementById('q-name').focus();return;}
-    if(!mail||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){document.getElementById('q-email').focus();return;}
-    if(!phone){document.getElementById('q-phone').focus();return;}
-    if(!det){document.getElementById('q-details').focus();return;}
-    var svc=document.getElementById('q-svc').value;
-    var bud=document.getElementById('q-budget').value;
-    var when=document.getElementById('q-when').value.trim();
-    var lines=[L.head,'',L.name+': '+name,L.email+': '+mail,L.phone+': '+phone,L.svc+': '+svc,L.budget+': '+bud];
-    if(when){lines.push(L.when+': '+when);}
-    lines.push('',L.details+': '+det);
-    var msg=lines.join(String.fromCharCode(10));
-    var base=document.getElementById('waSend').getAttribute('href').split('?')[0];
-    document.getElementById('waSend').setAttribute('href', base+'?text='+encodeURIComponent(msg));
-    var mailEl=document.getElementById('mailSend');
-    if(mailEl){mailEl.setAttribute('href','mailto:hassanlabibdigitalservices@gmail.com?subject='+encodeURIComponent(L.head)+'&body='+encodeURIComponent(msg));}
-    f.hidden=true; done.hidden=false;
-    var top=done.getBoundingClientRect().top+window.pageYOffset-118;
-    window.scrollTo({top:top<0?0:top,behavior:'smooth'});
-    var copyBtn=document.getElementById('copyReq'), copyOk=document.getElementById('copyOk');
-    copyBtn.addEventListener('click', function(){
-      var done2=function(){copyOk.hidden=false;};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done2, done2);}
-      else{var ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);done2();}
+    setErr('');
+    var o = {
+      name: g('q-name'), email: g('q-email'), phone: g('q-phone'),
+      when: g('q-when'), service: g('q-svc'), budget: g('q-budget'),
+      details: g('q-details'), company: g('q-company')
+    };
+    if(o.company){ return; }
+    if(o.name.length < 2){ setErr('Please write your name.'); document.getElementById('q-name').focus(); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(o.email)){ setErr('Please write a valid email address.'); document.getElementById('q-email').focus(); return; }
+    var digits = o.phone.replace(/[^\d]/g,'');
+    if(digits.length < 8 || digits.length > 15){ setErr('Please write a phone or WhatsApp number with its country code.'); document.getElementById('q-phone').focus(); return; }
+    if(o.details.length < 10){ setErr('Please describe the job in a few more words.'); document.getElementById('q-details').focus(); return; }
+    if(!tsToken){ setErr('Please complete the verification box just above the button, then send again.'); return; }
+
+    busy(true);
+    var payload = {
+      token: FORM_TOKEN, t0: t0, turnstile: tsToken,
+      name: o.name, email: o.email, phone: o.phone, when: o.when,
+      service: o.service, budget: o.budget, details: o.details,
+      lang: 'en', page: location.href, company: ''
+    };
+    fetch(WORKER, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return {ok:false, error:'bad_response'}; }).then(function(j){
+        return {status: r.status, body: j};
+      });
+    }).then(function(res){
+      busy(false);
+      var b = res.body || {};
+      if(b.ok === true && b.id){
+        document.getElementById('q-ref').textContent = b.id;
+        var wa2 = document.getElementById('waSend2');
+        if(wa2){ wa2.setAttribute('href', WA + encodeURIComponent(msgText(o))); }
+        f.hidden = true; fail.hidden = true; done.hidden = false; jump(done);
+        return;
+      }
+      var m;
+      if(b.error === 'captcha'){ m = 'The verification did not pass. Complete the box again and send once more, or send the same request on WhatsApp below.'; }
+      else if(b.error === 'ip_minute' || b.error === 'ip_hour'){ m = 'There were too many attempts from this connection just now. Wait a minute and try again, or send the same request on WhatsApp below.'; }
+      else if(b.error === 'rejected'){ m = 'We could not accept that request as it was. Check the details and try again, or send the same request on WhatsApp below.'; }
+      else { m = 'The request did not reach us. Your details are still in the form: try again, or send the same request on WhatsApp below.'; }
+      resetWidget();
+      showFail(m, o);
+    }).catch(function(){
+      busy(false);
+      resetWidget();
+      showFail('The request did not reach us. Check your connection and try again, or send the same request on WhatsApp below.', o);
     });
   });
 })();
@@ -138,8 +257,8 @@
         </a>
         <p class="muted" style="max-width:34ch">A digital studio in Cairo making video, content and websites for brands that want to be taken seriously.</p>
 </div>
-      <div><h4>Services</h4><a href="../services/ai-video/index.html">AI video production</a><a href="../services/social-media/index.html">Social media management</a><a href="../services/website-development/index.html">Website development</a><a href="../services/mobile-app-development/index.html">Mobile app development</a><a href="../services/design-branding/index.html">Design & branding</a><a href="../services/marketing-automation/index.html">Marketing & automation</a></div>
-      <div><h4>Company</h4><a href="../about/">About</a><a href="../work/">All work</a><a href="../index.html#process">How we work</a><a href="../index.html#faq">FAQ</a><a href="../quote/">Get a quote</a><a href="../support/">Order tracking &amp; support</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></div>
+      <div><h4>Services</h4><a href="../services/ai-video/index.html">Video production</a><a href="../services/social-media/index.html">Social media management</a><a href="../services/website-development/index.html">Website development</a><a href="../services/mobile-app-development/index.html">App development</a><a href="../services/design-branding/index.html">Design & branding</a><a href="../services/marketing-automation/index.html">Marketing & automation</a></div>
+      <div><h4>Company</h4><a href="../about/">About</a><a href="../work/">All work</a><a href="../index.html#process">How we work</a><a href="../index.html#faq">FAQ</a><a href="../quote/">Get a quote</a><a href="../support/">Order tracking &amp; support</a><a href="../shuayla/">Dar Shuayla</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../services/coloring-book-design/index.html">Coloring book design</a></div>
       <div><h4>Elsewhere</h4><a href="https://www.youtube.com/@HekayatElFawakih" rel="noopener">YouTube — cartoon series</a><a href="https://www.facebook.com/share/19rsyhPfBF/" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/hassan-labib-digital-services/" rel="noopener">LinkedIn</a><a href="../demo/lili/" rel="noopener">Demo builds</a></div>
     </div>
     <div class="footer__bottom">
@@ -153,6 +272,6 @@
   <a href="../work/index.html">Work</a>
   <a href="https://wa.me/201222462332?text=Hi%2C%20I%20found%20your%20website%20and%20I%20would%20like%20a%20quote.%20What%20I%20need%3A%20" rel="noopener">WhatsApp</a>
 </div>
-<script src="../assets/js/site.js?v=7"></script>
+<script src="../assets/js/site.js?v=9"></script>
 </body>
 </html>
