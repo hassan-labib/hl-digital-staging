@@ -444,25 +444,25 @@
   });
 
   /* ---- boot ---- */
-  if (user) {
+  var jn = '';
+  try { jn = (new URLSearchParams(location.search).get('join') || '').toLowerCase(); } catch (e) {}
+  if (/^[a-z0-9][a-z0-9_-]{2,19}$/.test(jn)) {
+    joinUser = jn;
+    api('referral_stats', { p_username: jn }).then(function (d) {
+      if (d && d.ok) {
+        $('joinName').textContent = d.name || jn;
+        $('joinNote').hidden = false;
+      }
+    }).catch(function () {});
+    $('loading').hidden = true;
+    show('regCard');
+  } else if (user) {
     loadStats().then(loadPayout).then(loadTickets).catch(function () {
       R.store('hl-ref-user', null); R.store('hl-ref-key', null); user = ''; key = '';
       show('regCard');
     });
   } else {
-    var q = '', jn = '';
-    try { jn = (new URLSearchParams(location.search).get('join') || '').toLowerCase(); } catch (e) {}
-    if (/^[a-z0-9][a-z0-9_-]{2,19}$/.test(jn)) {
-      joinUser = jn;
-      api('referral_stats', { p_username: jn }).then(function (d) {
-        if (d && d.ok) {
-          $('joinName').textContent = d.name || jn;
-          $('joinNote').hidden = false;
-        }
-      }).catch(function () {});
-      show('regCard');
-      return;
-    }
+    var q = '';
     try { q = (new URLSearchParams(location.search).get('u') || '').toLowerCase(); } catch (e) {}
     if (/^[a-z0-9][a-z0-9_-]{2,19}$/.test(q)) {
       user = q; loadStats().then(loadPayout).catch(function () { user = ''; show('regCard'); });
