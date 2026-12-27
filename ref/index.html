@@ -124,13 +124,17 @@
         <div class="rf-stat"><b id="s-visitors">0</b><span>دخلوا من لينكك</span></div>
         <div class="rf-stat"><b id="s-deals">0</b><span>صفقات جاية منك</span></div>
         <div class="rf-stat"><b id="s-paid">0</b><span>صفقات العميل دفعها</span></div>
-        <div class="rf-stat"><b id="s-balance">0</b><span>الرصيد المتاح (جنيه)</span></div>
+        <div class="rf-stat"><b id="s-balance">0</b><span>رصيدك (إجمالي مكتسب)</span></div>
       </div>
       <p class="note" id="s-team" style="margin-top:10px"></p>
     </div>
 
     <div class="card" style="margin-bottom:16px">
       <h3 style="font-size:19px;margin-bottom:10px">الفلوس</h3>
+      <div class="rf-grid" style="grid-template-columns:repeat(2,1fr);margin-top:4px">
+        <div class="rf-stat"><b id="s-earned">0</b><span>رصيدك — إجمالي مكتسب (جنيه)</span></div>
+        <div class="rf-stat"><b id="s-avail2">0</b><span>المتاح للسحب (جنيه)</span></div>
+      </div>
       <p class="muted" id="d-money" style="margin-bottom:6px">—</p>
       <div id="payoutBox" hidden>
         <div class="rf-row" style="margin-top:12px">
@@ -144,8 +148,14 @@
           <button class="btn btn--gold btn--sm" type="button" id="btnWithdraw">اطلب تحويل</button>
         </div>
       </div>
-      <p class="note" style="margin-top:12px">العمولة بتتحرر بعد <b>٧ أيام</b> من يوم ما العميل يدفع؛ لو حصل استرجاع في المدة دي بتتلغي. التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق، وأي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
+      <p class="note" id="w-note" style="margin-top:12px">العمولة بتتحرر بعد <b>٧ أيام</b> من يوم ما العميل يدفع؛ لو حصل استرجاع في المدة دي بتتلغي. التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق، وأي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
       <p class="rf-msg" id="moneyMsg"></p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="font-size:19px;margin-bottom:6px">فريقك</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:6px">اللي جبتهم بنفسك: <b>٢٪</b> من شغلهم. اللي جابهم غيرك: <b>١٪</b>. واللي بعدهم: <b>٠.٥٪</b>.</p>
+      <ul class="rf-list" id="d-team"><li><span class="muted">لسه مفيش حد في فريقك.</span></li></ul>
     </div>
 
     <div class="rf-row">
@@ -204,7 +214,27 @@
     $('s-visitors').textContent = money(stats.visitors);
     $('s-deals').textContent = money(stats.deals);
     $('s-paid').textContent = money(stats.paid_deals);
-    $('s-balance').textContent = money(stats.available);
+    var earned = Number(stats.credited || 0) + Number(stats.team_credited || 0);
+    var avail = Number(stats.available || 0);
+    $('s-balance').textContent = money(earned);
+    $('s-earned').textContent = money(earned);
+    $('s-avail2').textContent = money(avail);
+    var wb = $('btnWithdraw');
+    if (avail < 50) {
+      wb.disabled = true;
+      wb.textContent = avail > 0 ? 'اطلب تحويل (المتاح أقل من ٥٠ جنيه)' : 'اطلب تحويل (مفيش رصيد متاح)';
+    } else {
+      wb.disabled = false;
+      wb.textContent = 'اطلب تحويل ' + money(avail) + ' جنيه';
+    }
+    var tl = $('d-team'); tl.innerHTML = '';
+    var rows = stats.team_levels || [];
+    if (!rows.length) { tl.innerHTML = '<li><span class="muted">لسه مفيش حد في فريقك.</span></li>'; }
+    else rows.forEach(function (t) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span>' + (t.name || t.username) + ' <span class="rf-badge">' + (t.rate) + '%</span></span><span>' + money(t.amount) + ' جنيه</span>';
+      tl.appendChild(li);
+    });
     var tn = Number(stats.team_count || 0), tc = Number(stats.team_credited || 0);
     $('s-team').innerHTML = 'فريقك: <b>' + money(tn) + '</b> مُحيل · عمولات من فريقك: <b>' + money(tc) + '</b> جنيه (٢٪ من شغل اللي جبتهم)';
     var d = $('d-deals'); d.innerHTML = '';
