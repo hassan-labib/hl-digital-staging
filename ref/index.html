@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صفحة المُحيل | حسن لبيب للخدمات الرقمية</title>
+<meta name="description" content="صفحة المُحيل: لينك الإحالة، عدد الزوار، الصفقات، الرصيد، وطلب التحويل.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070d1c">
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../assets/css/site.css?v=12">
+<style>
+  .rf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  @media(max-width:720px){.rf-grid{grid-template-columns:repeat(2,1fr)}}
+  .rf-stat{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:12px;padding:14px}
+  .rf-stat b{display:block;font-size:24px;line-height:1.2;margin-bottom:4px}
+  .rf-stat span{font-size:13px;color:var(--ink-2)}
+  .rf-link{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .rf-link input{flex:1 1 260px;padding:12px 14px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:15px;direction:ltr}
+  .rf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.rf-row{grid-template-columns:1fr}}
+  .rf-list{list-style:none;margin:10px 0 0;padding:0}
+  .rf-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
+  .rf-list li:last-child{border-bottom:0}
+  .rf-msg{font-size:14px;margin-top:10px}
+  .rf-ok{color:#8ef0b4}.rf-err{color:#ffb3b3}
+  .rf-badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(245,185,50,.14);color:#f5d98a}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../index.html">
+      <img src="../logo.svg" alt="">
+      <span><b>حسن لبيب</b><span>خدمات رقمية</span></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#services">الخدمات</a><a href="../work/index.html">أعمالنا</a><a href="../about/index.html">من نحن</a><a href="../ref/terms/index.html">الشروط</a></nav>
+    <div class="header-actions">
+      <a class="btn btn--gold btn--sm" href="../quote/index.html">اطلب عرض سعر</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">برنامج الإحالات</p>
+  <h1>صفحة المُحيل</h1>
+  <p class="lead">لينكك، عدد اللي دخلوا منه، الصفقات، والرصيد. ١٠٪ من قيمة أي شغل بحد أدنى ٥٠ جنيه، وبتتحسب لما العميل يدفع.</p>
+  <p class="note" style="margin-top:10px">التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق. أي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
+</div></section>
+
+<section class="section"><div class="wrap" style="max-width:900px">
+
+  <p id="loading" class="muted">جاري التحميل…</p>
+
+  <!-- ---------- register ---------- -->
+  <div class="card" id="regCard" hidden>
+    <h2 style="font-size:22px;margin-bottom:8px">سجّل كمُحيل</h2>
+    <p class="muted" style="margin-bottom:16px">دقيقة واحدة. بعدها بتاخد لينكك على طول، وتقدر تعدّل بيانات الاستلام في أي وقت.</p>
+    <form id="regForm" class="form" novalidate>
+      <div class="rf-row">
+        <div class="field"><label for="f-name">الاسم بالكامل</label><input id="f-name" autocomplete="name" maxlength="60" required></div>
+        <div class="field"><label for="f-user">اسم اللينك (بالإنجليزي)</label><input id="f-user" dir="ltr" maxlength="20" autocomplete="off" placeholder="example" required><span class="note" style="margin-top:4px">لينكك هيبقى: <span id="f-preview" dir="ltr">hassanlabibdigital.xyz/r/…</span></span></div>
+      </div>
+      <div class="rf-row">
+        <div class="field"><label for="f-phone">رقم الموبايل</label><input id="f-phone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="11" required></div>
+        <div class="field"><label for="f-method">طريقة الاستلام</label><select id="f-method"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select></div>
+      </div>
+      <div class="field"><label for="f-payout">رقم الاستلام (اللي هتحوّل عليه)</label><input id="f-payout" dir="ltr" maxlength="60" placeholder="01xxxxxxxxx أو اسم@instapay" required></div>
+      <label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:6px 0 4px">
+        <input type="checkbox" id="f-agree" style="margin-top:3px">
+        <span>أوافق على <a href="../ref/terms/index.html" target="_blank" rel="noopener">شروط البرنامج</a>: حساب واحد لكل شخص، ممنوع إحالة النفس، وممنوع السبام.</span>
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn btn--gold" type="submit" id="regBtn">سجّل وخد لينكك</button>
+        <button class="btn btn--ghost" type="button" id="toLogin">عندي حساب بالفعل</button>
+      </div>
+      <p class="rf-msg" id="regMsg"></p>
+    </form>
+  </div>
+
+  <!-- ---------- login with key ---------- -->
+  <div class="card" id="loginCard" hidden>
+    <h2 style="font-size:22px;margin-bottom:8px">دخول بحساب موجود</h2>
+    <p class="muted" style="margin-bottom:16px">اكتب اسم اللينك والكود اللي ظهرلك وقت التسجيل. لو الكود ضاع، <a href="https://wa.me/201222462332?text=%D8%B6%D8%A7%D8%B9%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9" rel="noopener">كلمنا على واتساب</a>.</p>
+    <form id="loginForm" class="form" novalidate>
+      <div class="rf-row">
+        <div class="field"><label for="l-user">اسم اللينك</label><input id="l-user" dir="ltr" maxlength="20" required></div>
+        <div class="field"><label for="l-key">الكود</label><input id="l-key" dir="ltr" maxlength="12" style="text-transform:uppercase" required></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn--gold" type="submit">دخول</button>
+        <button class="btn btn--ghost" type="button" id="toReg">حساب جديد</button>
+      </div>
+      <p class="rf-msg" id="loginMsg"></p>
+    </form>
+  </div>
+
+  <!-- ---------- dashboard ---------- -->
+  <div id="dashCard" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div>
+          <p class="eyebrow" style="margin:0">أهلاً</p>
+          <h2 style="font-size:24px;margin:4px 0 0" id="d-name">—</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn--ghost btn--sm" href="../ref/terms/index.html">الشروط</a>
+          <button class="btn btn--ghost btn--sm" type="button" id="btnOut">خروج</button>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <label class="note" style="display:block;margin-bottom:6px">لينك الإحالة بتاعك</label>
+        <div class="rf-link">
+          <input id="d-link" readonly dir="ltr">
+          <button class="btn btn--gold btn--sm" type="button" id="btnCopy">نسخ</button>
+          <a class="btn btn--wa btn--sm" id="btnShare" href="#" rel="noopener">شارك على واتساب</a>
+        </div>
+        <p class="note" style="margin-top:8px">أي حد يفتح اللينك ده ويطلب، الكود بيتسجل مع طلبه أوتوماتيك.</p>
+      </div>
+
+      <div class="rf-grid">
+        <div class="rf-stat"><b id="s-visitors">0</b><span>دخلوا من لينكك</span></div>
+        <div class="rf-stat"><b id="s-deals">0</b><span>صفقات جاية منك</span></div>
+        <div class="rf-stat"><b id="s-paid">0</b><span>صفقات العميل دفعها</span></div>
+        <div class="rf-stat"><b id="s-balance">0</b><span>الرصيد المتاح (جنيه)</span></div>
+      </div>
+      <p class="note" id="s-team" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="font-size:19px;margin-bottom:10px">الفلوس</h3>
+      <p class="muted" id="d-money" style="margin-bottom:6px">—</p>
+      <div id="payoutBox" hidden>
+        <div class="rf-row" style="margin-top:12px">
+          <div class="field"><label for="p-method">طريقة الاستلام</label>
+            <select id="p-method"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
+          </div>
+          <div class="field"><label for="p-no">رقم الاستلام</label><input id="p-no" dir="ltr" maxlength="60"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn--ghost btn--sm" type="button" id="btnSavePayout">حفظ بيانات الاستلام</button>
+          <button class="btn btn--gold btn--sm" type="button" id="btnWithdraw">اطلب تحويل</button>
+        </div>
+      </div>
+      <p class="note" style="margin-top:12px">التحويل من <b>١٠ الصبح لـ١٠ بالليل</b> في دقايق. أي طلب بعد ١٠ بالليل بيتحوّل أول ما اليوم يبدأ.</p>
+      <p class="rf-msg" id="moneyMsg"></p>
+    </div>
+
+    <div class="rf-row">
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:6px">آخر الصفقات</h3>
+        <ul class="rf-list" id="d-deals"><li><span class="muted">لسه مفيش صفقات.</span></li></ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:6px">طلبات التحويل</h3>
+        <ul class="rf-list" id="d-payouts"><li><span class="muted">لسه مفيش طلبات.</span></li></ul>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="footer__bottom">
+    <span>© 2026 Hassan Labib Digital Services. جميع الحقوق محفوظة.</span>
+    <span>القاهرة، مصر · <a href="../ref/terms/index.html">شروط الإحالات</a></span>
+  </div></div>
+</footer>
+
+<script src="../assets/js/referral.js"></script>
+<script>
+(function(){
+  var R = window.HLRef, api = R.api;
+  var $ = function (id) { return document.getElementById(id); };
+  var user = R.read('hl-ref-user'), key = R.read('hl-ref-key'), stats = null;
+  var METHOD = { vodafone: 'فودافون كاش', instapay: 'إنستاباي' };
+  var STATUS = { pending: 'قيد التحويل', paid: 'اتحوّل', rejected: 'مرفوض' };
+
+  function money(n) {
+    n = Number(n || 0);
+    return n.toLocaleString('ar-EG', { maximumFractionDigits: 0 });
+  }
+  function msg(el, text, ok) {
+    el.textContent = text || '';
+    el.className = 'rf-msg ' + (ok ? 'rf-ok' : 'rf-err');
+  }
+  function linkFor(u) { return R.root.replace(/\/$/, '') + '/r/' + u; }
+
+  function show(which) {
+    ['regCard', 'loginCard', 'dashCard'].forEach(function (id) { $(id).hidden = (id !== which); });
+    $('loading').hidden = true;
+  }
+
+  function drawStats() {
+    if (!stats) return;
+    $('d-name').textContent = stats.name || stats.username;
+    var link = linkFor(stats.username);
+    $('d-link').value = link;
+    $('btnShare').href = 'https://wa.me/?text=' + encodeURIComponent(
+      'شوف شغل حسن لبيب للخدمات الرقمية: مواقع، فيديو، تصميم وإدارة صفحات.\n' + link);
+    $('s-visitors').textContent = money(stats.visitors);
+    $('s-deals').textContent = money(stats.deals);
+    $('s-paid').textContent = money(stats.paid_deals);
+    $('s-balance').textContent = money(stats.available);
+    var tn = Number(stats.team_count || 0), tc = Number(stats.team_credited || 0);
+    $('s-team').innerHTML = 'فريقك: <b>' + money(tn) + '</b> مُحيل · عمولات من فريقك: <b>' + money(tc) + '</b> جنيه (٢٪ من شغل اللي جبتهم)';
+    var d = $('d-deals'); d.innerHTML = '';
+    if (!stats.recent || !stats.recent.length) { d.innerHTML = '<li><span class="muted">لسه مفيش صفقات.</span></li>'; }
+    else {
+      stats.recent.forEach(function (x) {
+        var li = document.createElement('li');
+        var when = new Date(x.created_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+        li.innerHTML = '<span dir="ltr">' + x.code + (x.kind === 'team' ? ' <span class="rf-badge">فريقك</span>' : '') + '</span><span>' +
+          (x.paid ? '<span class="rf-ok">' + money(x.amount) + ' جنيه</span>' : '<span class="muted">مستنية دفع العميل</span>') +
+          ' · ' + when + '</span>';
+        d.appendChild(li);
+      });
+    }
+    var p = $('d-payouts'); p.innerHTML = '';
+    if (!stats.payouts || !stats.payouts.length) { p.innerHTML = '<li><span class="muted">لسه مفيش طلبات.</span></li>'; }
+    else {
+      stats.payouts.forEach(function (x) {
+        var li = document.createElement('li');
+        var when = new Date(x.created_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+        li.innerHTML = '<span>' + money(x.amount) + ' جنيه</span><span>' + (STATUS[x.status] || x.status) + ' · ' + when + '</span>';
+        p.appendChild(li);
+      });
+    }
+    $('d-money').textContent = 'شغلك: ' + money(stats.credited) + ' جنيه · فريقك: ' + money(stats.team_credited) +
+      ' جنيه · اتحوّل أو قيد التحويل: ' + money(stats.withdrawn) + ' جنيه · المتاح: ' + money(stats.available) + ' جنيه';
+  }
+
+  function loadStats() {
+    return api('referral_stats', { p_username: user }).then(function (d) {
+      if (!d || !d.ok) throw new Error('not_found');
+      stats = d; drawStats(); show('dashCard'); return d;
+    });
+  }
+
+  function loadPayout() {
+    if (!key) { $('payoutBox').hidden = true; return Promise.resolve(); }
+    return api('referral_me', { p_username: user, p_key: key }).then(function (d) {
+      if (!d || !d.ok) { $('payoutBox').hidden = true; return; }
+      $('payoutBox').hidden = false;
+      $('p-method').value = d.method || 'vodafone';
+      $('p-no').value = d.payout_no || '';
+    }).catch(function () { $('payoutBox').hidden = true; });
+  }
+
+  function enter(u, k) {
+    user = u; key = k;
+    R.store('hl-ref-user', u);
+    if (k) R.store('hl-ref-key', k); else R.store('hl-ref-key', '');
+    loadStats().then(loadPayout).catch(function () { show('regCard'); });
+  }
+
+  /* ---- register ---- */
+  var preview = $('f-preview');
+  $('f-user').addEventListener('input', function () {
+    var v = this.value.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+    this.value = v;
+    preview.textContent = v ? linkFor(v).replace(/^https?:\/\//, '') : 'hassanlabibdigital.xyz/r/…';
+  });
+  $('toLogin').onclick = function () { show('loginCard'); };
+  $('toReg').onclick = function () { show('regCard'); };
+
+  $('regForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('f-name').value.trim(), u = $('f-user').value.trim().toLowerCase();
+    var phone = $('f-phone').value.replace(/\D/g, ''), method = $('f-method').value, po = $('f-payout').value.trim();
+    if (name.length < 2) return msg($('regMsg'), 'اكتب اسمك.');
+    if (!/^[a-z0-9][a-z0-9_-]{2,19}$/.test(u)) return msg($('regMsg'), 'اسم اللينك: ٣ حروف على الأقل، حروف إنجليزية أو أرقام أو - و _.');
+    if (!/^01[0-9]{9}$/.test(phone)) return msg($('regMsg'), 'رقم الموبايل لازم يبقى ١١ رقم ويبدأ بـ 01.');
+    if (po.length < 5) return msg($('regMsg'), 'اكتب رقم الاستلام.');
+    if (!$('f-agree').checked) return msg($('regMsg'), 'لازم توافق على الشروط الأول.');
+    $('regBtn').disabled = true;
+    api('referral_register', { p_name: name, p_username: u, p_phone: phone, p_method: method, p_payout: po, p_device: R.device(), p_referred_by: (R.getRef() === u ? '' : R.getRef()) })
+      .then(function (d) {
+        $('regBtn').disabled = false;
+        if (!d || !d.ok) {
+          var E = {
+            username: 'اسم اللينك مش مظبوط.', username_taken: 'اسم اللينك ده محجوز، جرّب غيره.',
+            phone: 'رقم الموبايل مش مظبوط.', phone_taken: 'الرقم ده مسجّل بالفعل — حساب واحد لكل شخص.',
+            device_taken: 'الجهاز ده مسجّل بالفعل باسم تاني — حساب واحد لكل شخص.',
+            self: 'الرقم ده رقم الاستوديو نفسه.',
+            payout: 'رقم الاستلام مش مظبوط.', name: 'اكتب اسمك.', taken: 'البيانات دي مسجّلة بالفعل.'
+          };
+          return msg($('regMsg'), E[d && d.error] || 'حصلت مشكلة، جرّب تاني.');
+        }
+        enter(d.username, d.key);
+        msg($('moneyMsg'), 'تم التسجيل. كودك: ' + d.key + ' — احفظه، هتحتاجه لو دخلت من جهاز تاني.', true);
+      })
+      .catch(function () { $('regBtn').disabled = false; msg($('regMsg'), 'مشكلة في الاتصال، جرّب تاني.'); });
+  });
+
+  /* ---- login ---- */
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = $('l-user').value.trim().toLowerCase(), k = $('l-key').value.trim().toUpperCase();
+    api('referral_me', { p_username: u, p_key: k }).then(function (d) {
+      if (!d || !d.ok) return msg($('loginMsg'), 'الاسم أو الكود مش مظبوط.');
+      enter(u, k);
+    }).catch(function () { msg($('loginMsg'), 'مشكلة في الاتصال، جرّب تاني.'); });
+  });
+
+  /* ---- dashboard actions ---- */
+  $('btnCopy').onclick = function () {
+    var b = this;
+    try { navigator.clipboard.writeText($('d-link').value); b.textContent = 'اتنسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); } catch (e) {}
+  };
+  $('btnOut').onclick = function () {
+    R.store('hl-ref-user', null); R.store('hl-ref-key', null); user = ''; key = ''; stats = null;
+    $('f-name').value = ''; $('f-user').value = ''; $('f-phone').value = ''; $('f-payout').value = '';
+    show('regCard');
+  };
+  $('btnSavePayout').onclick = function () {
+    if (!key) return msg($('moneyMsg'), 'محتاج تدخل بالكود الأول عشان تعدّل بيانات الاستلام.');
+    api('referral_update_payout', { p_username: user, p_key: key, p_method: $('p-method').value, p_payout: $('p-no').value.trim() })
+      .then(function (d) {
+        if (!d || !d.ok) return msg($('moneyMsg'), 'رقم الاستلام مش مظبوط.');
+        msg($('moneyMsg'), 'اتحفظت بيانات الاستلام.', true);
+      }).catch(function () { msg($('moneyMsg'), 'مشكلة في الاتصال، جرّب تاني.'); });
+  };
+  $('btnWithdraw').onclick = function () {
+    if (!key) return msg($('moneyMsg'), 'محتاج تدخل بالكود الأول عشان تطلب تحويل.');
+    var b = this; b.disabled = true;
+    api('referral_request_withdraw', { p_username: user, p_key: key }).then(function (d) {
+      b.disabled = false;
+      if (!d || !d.ok) {
+        var E = {
+          pending: 'عندك طلب تحويل شغال بالفعل — هنحوّله في ميعاد الشغل.',
+          min: 'أقل مبلغ للتحويل ٥٠ جنيه. رصيدك الحالي ' + money((d && d.available) || 0) + ' جنيه.',
+          key: 'محتاج تدخل بالكود الأول.'
+        };
+        return msg($('moneyMsg'), E[d && d.error] || 'مش قادر أطلب التحويل دلوقتي.');
+      }
+      msg($('moneyMsg'), 'تم طلب تحويل ' + money(d.amount) + ' جنيه. التحويل من ١٠ الصبح لـ١٠ بالليل — لو طلبت بعد ١٠ بالليل هيتحوّل أول الصبح.', true);
+      loadStats();
+    }).catch(function () { b.disabled = false; msg($('moneyMsg'), 'مشكلة في الاتصال، جرّب تاني.'); });
+  };
+
+  /* ---- boot ---- */
+  if (user) {
+    loadStats().then(loadPayout).catch(function () {
+      R.store('hl-ref-user', null); R.store('hl-ref-key', null); user = ''; key = '';
+      show('regCard');
+    });
+  } else {
+    var q = '';
+    try { q = (new URLSearchParams(location.search).get('u') || '').toLowerCase(); } catch (e) {}
+    if (/^[a-z0-9][a-z0-9_-]{2,19}$/.test(q)) {
+      user = q; loadStats().then(loadPayout).catch(function () { user = ''; show('regCard'); });
+    } else {
+      show('regCard');
+    }
+  }
+})();
+</script>
+</body>
+</html>
