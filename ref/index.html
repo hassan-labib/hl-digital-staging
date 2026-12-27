@@ -55,18 +55,19 @@
 
   <!-- ---------- register ---------- -->
   <div class="card" id="regCard" hidden>
+    <div id="joinNote" class="alert" hidden style="margin-bottom:14px">هتسجل تحت <b id="joinName">—</b>. لما تجيب عملاء، هو بياخد ٢٪ من شغلهم، وأنت بتاخد ١٠٪ من شغلك.</div>
     <h2 style="font-size:22px;margin-bottom:8px">سجّل كمُحيل</h2>
-    <p class="muted" style="margin-bottom:16px">دقيقة واحدة. بعدها بتاخد لينكك على طول، وتقدر تعدّل بيانات الاستلام في أي وقت.</p>
+    <p class="muted" style="margin-bottom:16px">دقيقة واحدة. بعدها بتاخد لينك العميل ولينك الفريق على طول، وتقدر تعدّل بيانات الاستلام في أي وقت.</p>
     <form id="regForm" class="form" novalidate>
       <div class="rf-row">
         <div class="field"><label for="f-name">الاسم بالكامل</label><input id="f-name" autocomplete="name" maxlength="60" required></div>
         <div class="field"><label for="f-user">اسم اللينك (بالإنجليزي)</label><input id="f-user" dir="ltr" maxlength="20" autocomplete="off" placeholder="example" required><span class="note" style="margin-top:4px">لينكك هيبقى: <span id="f-preview" dir="ltr">hassanlabibdigital.xyz/r/…</span></span></div>
       </div>
       <div class="rf-row">
-        <div class="field"><label for="f-phone">رقم الموبايل</label><input id="f-phone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="11" required></div>
-        <div class="field"><label for="f-method">طريقة الاستلام</label><select id="f-method"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select></div>
+        <div class="field"><label for="f-phone">رقم الموبايل (نفس رقم المحفظة/الإنستاباي)</label><input id="f-phone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="11" required><span class="note" style="margin-top:4px">بنستخدمه للاستلام افتراضيًا، وتقدر تغيّره بعدين من صفحتك.</span></div>
+        <div class="field"><label for="f-email">الإيميل (اختياري — للتواصل)</label><input id="f-email" type="email" dir="ltr" maxlength="80" autocomplete="email"></div>
       </div>
-      <div class="field"><label for="f-payout">رقم الاستلام (اللي هتحوّل عليه)</label><input id="f-payout" dir="ltr" maxlength="60" placeholder="01xxxxxxxxx أو اسم@instapay" required></div>
+      <div class="field"><label for="f-method">طريقة الاستلام</label><select id="f-method"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select></div>
       <label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:6px 0 4px">
         <input type="checkbox" id="f-agree" style="margin-top:3px">
         <span>أوافق على <a href="../ref/terms/index.html" target="_blank" rel="noopener">شروط البرنامج</a>: حساب واحد لكل شخص، ممنوع إحالة النفس، وممنوع السبام.</span>
@@ -111,13 +112,23 @@
       </div>
 
       <div style="margin-top:18px">
-        <label class="note" style="display:block;margin-bottom:6px">لينك الإحالة بتاعك</label>
+        <label class="note" style="display:block;margin-bottom:6px">لينك العميل</label>
         <div class="rf-link">
           <input id="d-link" readonly dir="ltr">
           <button class="btn btn--gold btn--sm" type="button" id="btnCopy">نسخ</button>
           <a class="btn btn--wa btn--sm" id="btnShare" href="#" rel="noopener">شارك على واتساب</a>
         </div>
-        <p class="note" style="margin-top:8px">أي حد يفتح اللينك ده ويطلب، الكود بيتسجل مع طلبه أوتوماتيك.</p>
+        <p class="note" style="margin-top:8px">ابعته لصاحب محل أو شركة. العميل يطلب من الموقع، والكود بيتسجل مع طلبه أوتوماتيك → <b>تاخد ١٠٪</b> من قيمة الشغل لما يدفع.</p>
+      </div>
+
+      <div style="margin-top:18px">
+        <label class="note" style="display:block;margin-bottom:6px">لينك الفريق</label>
+        <div class="rf-link">
+          <input id="d-teamlink" readonly dir="ltr">
+          <button class="btn btn--ghost btn--sm" type="button" id="btnCopyTeam">نسخ</button>
+          <a class="btn btn--wa btn--sm" id="btnShareTeam" href="#" rel="noopener">شارك على واتساب</a>
+        </div>
+        <p class="note" style="margin-top:8px">ابعته لحد عايز يسجل مُحيل معانا تحتك. ده مش عميل — ده عضو فريق → <b>تاخد ٢٪</b> من شغل العملاء اللي هو يجيبهم (ولما يجيب حد تحته، ١٪).</p>
       </div>
 
       <div class="rf-grid">
@@ -185,7 +196,7 @@
 (function(){
   var R = window.HLRef, api = R.api;
   var $ = function (id) { return document.getElementById(id); };
-  var user = R.read('hl-ref-user'), key = R.read('hl-ref-key'), stats = null;
+  var user = R.read('hl-ref-user'), key = R.read('hl-ref-key'), stats = null, joinUser = '';
   var METHOD = { vodafone: 'فودافون كاش', instapay: 'إنستاباي' };
   var STATUS = { pending: 'قيد التحويل', paid: 'اتحوّل', rejected: 'مرفوض' };
 
@@ -208,7 +219,11 @@
     if (!stats) return;
     $('d-name').textContent = stats.name || stats.username;
     var link = linkFor(stats.username);
+    var teamLink = R.root.replace(/\/$/, '') + '/j/' + stats.username;
     $('d-link').value = link;
+    $('d-teamlink').value = teamLink;
+    $('btnShareTeam').href = 'https://wa.me/?text=' + encodeURIComponent(
+      'سجّل مُحيل مع حسن لبيب للخدمات الرقمية وخد ١٠٪ من قيمة أي شغل تجيبه:\n' + teamLink);
     $('btnShare').href = 'https://wa.me/?text=' + encodeURIComponent(
       'شوف شغل حسن لبيب للخدمات الرقمية: مواقع، فيديو، تصميم وإدارة صفحات.\n' + link);
     $('s-visitors').textContent = money(stats.visitors);
@@ -302,14 +317,14 @@
   $('regForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('f-name').value.trim(), u = $('f-user').value.trim().toLowerCase();
-    var phone = $('f-phone').value.replace(/\D/g, ''), method = $('f-method').value, po = $('f-payout').value.trim();
+    var phone = $('f-phone').value.replace(/\D/g, ''), method = $('f-method').value;
+    var em = ($('f-email') ? $('f-email').value.trim() : '');
     if (name.length < 2) return msg($('regMsg'), 'اكتب اسمك.');
     if (!/^[a-z0-9][a-z0-9_-]{2,19}$/.test(u)) return msg($('regMsg'), 'اسم اللينك: ٣ حروف على الأقل، حروف إنجليزية أو أرقام أو - و _.');
     if (!/^01[0-9]{9}$/.test(phone)) return msg($('regMsg'), 'رقم الموبايل لازم يبقى ١١ رقم ويبدأ بـ 01.');
-    if (po.length < 5) return msg($('regMsg'), 'اكتب رقم الاستلام.');
     if (!$('f-agree').checked) return msg($('regMsg'), 'لازم توافق على الشروط الأول.');
     $('regBtn').disabled = true;
-    api('referral_register', { p_name: name, p_username: u, p_phone: phone, p_method: method, p_payout: po, p_device: R.device(), p_referred_by: (R.getRef() === u ? '' : R.getRef()) })
+    api('referral_register', { p_name: name, p_username: u, p_phone: phone, p_method: method, p_payout: '', p_device: R.device(), p_referred_by: joinUser, p_email: em })
       .then(function (d) {
         $('regBtn').disabled = false;
         if (!d || !d.ok) {
@@ -318,7 +333,7 @@
             phone: 'رقم الموبايل مش مظبوط.', phone_taken: 'الرقم ده مسجّل بالفعل — حساب واحد لكل شخص.',
             device_taken: 'الجهاز ده مسجّل بالفعل باسم تاني — حساب واحد لكل شخص.',
             self: 'الرقم ده رقم الاستوديو نفسه.',
-            payout: 'رقم الاستلام مش مظبوط.', name: 'اكتب اسمك.', taken: 'البيانات دي مسجّلة بالفعل.'
+            payout: 'رقم الاستلام مش مظبوط.', name: 'اكتب اسمك.', email: 'الإيميل مش مظبوط.', email_taken: 'الإيميل ده مسجّل بالفعل.', taken: 'البيانات دي مسجّلة بالفعل.'
           };
           return msg($('regMsg'), E[d && d.error] || 'حصلت مشكلة، جرّب تاني.');
         }
@@ -342,6 +357,10 @@
   $('btnCopy').onclick = function () {
     var b = this;
     try { navigator.clipboard.writeText($('d-link').value); b.textContent = 'اتنسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); } catch (e) {}
+  };
+  $('btnCopyTeam').onclick = function () {
+    var b = this;
+    try { navigator.clipboard.writeText($('d-teamlink').value); b.textContent = 'اتنسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); } catch (e) {}
   };
   $('btnOut').onclick = function () {
     R.store('hl-ref-user', null); R.store('hl-ref-key', null); user = ''; key = ''; stats = null;
@@ -381,7 +400,19 @@
       show('regCard');
     });
   } else {
-    var q = '';
+    var q = '', jn = '';
+    try { jn = (new URLSearchParams(location.search).get('join') || '').toLowerCase(); } catch (e) {}
+    if (/^[a-z0-9][a-z0-9_-]{2,19}$/.test(jn)) {
+      joinUser = jn;
+      api('referral_stats', { p_username: jn }).then(function (d) {
+        if (d && d.ok) {
+          $('joinName').textContent = d.name || jn;
+          $('joinNote').hidden = false;
+        }
+      }).catch(function () {});
+      show('regCard');
+      return;
+    }
     try { q = (new URLSearchParams(location.search).get('u') || '').toLowerCase(); } catch (e) {}
     if (/^[a-z0-9][a-z0-9_-]{2,19}$/.test(q)) {
       user = q; loadStats().then(loadPayout).catch(function () { user = ''; show('regCard'); });
