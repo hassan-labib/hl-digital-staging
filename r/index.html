@@ -80,7 +80,8 @@
   R.setRef(u);
   R.api('referral_click', { p_username: u, p_device: R.device() }).catch(function(){});
   R.api('referral_stats', { p_username: u }).then(function (d) {
-    var name = (d && d.ok && d.name) ? d.name : u;
+    if (!d || !d.ok) { document.getElementById('invite').hidden = true; document.getElementById('join').hidden = false; return; }
+    var name = (d && d.name) ? d.name : u;
     document.getElementById('r-name').textContent = name;
     document.getElementById('r-name2').textContent = name;
     document.getElementById('invite').hidden = false;
@@ -88,10 +89,8 @@
     document.getElementById('r-wa').href = R.wa('أهلاً، جيت من لينك ' + name + ' (كود الإحالة: ' + u + '). عايز أعرف تفاصيل الشغل.');
     document.title = 'دعوة من ' + name + ' | حسن لبيب للخدمات الرقمية';
   }).catch(function () {
-    document.getElementById('r-name').textContent = u;
-    document.getElementById('r-name2').textContent = u;
-    document.getElementById('invite').hidden = false;
-    document.getElementById('join').hidden = true;
+    document.getElementById('invite').hidden = true;
+    document.getElementById('join').hidden = false;
   });
 })();
 </script>
