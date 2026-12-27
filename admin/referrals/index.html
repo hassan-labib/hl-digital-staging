@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدارة الإحالات | Hassan Labib Digital Services</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070d1c">
+<link rel="icon" href="../../logo.svg">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<style>
+  .ra-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .ra-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:clamp(14px,2vw,22px);margin-bottom:16px}
+  .ra-t{font-size:18px;margin:0 0 10px}
+  .ra-table{width:100%;border-collapse:collapse;font-size:14px}
+  .ra-table th,.ra-table td{padding:8px 6px;border-bottom:1px solid var(--line-soft);text-align:right;vertical-align:middle}
+  .ra-table th{font-size:12.5px;color:var(--ink-2);font-weight:600;white-space:nowrap}
+  .ra-table input[type=number]{width:96px;padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ink);font:inherit}
+  .ra-table select{padding:7px 9px;border-radius:8px;border:1px solid var(--line-2);background:#0b1530;color:var(--ink);font:inherit;max-width:150px}
+  .ra-wrap{overflow-x:auto}
+  .ra-pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06)}
+  .ra-pill--wait{background:rgba(245,185,50,.16);color:#f5d98a}
+  .ra-pill--ok{background:rgba(37,211,102,.14);color:#8ef0b4}
+  .ra-pill--no{background:rgba(255,90,90,.14);color:#ffb3b3}
+  .ra-msg{font-size:14px;margin-top:8px}
+  .ra-ok{color:#8ef0b4}.ra-err{color:#ffb3b3}
+  .ra-muted{color:var(--ink-2);font-size:13px}
+  .ra-btns{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../../index.html">
+      <img src="../../logo.svg" alt="">
+      <span><b>Hassan Labib</b><span>Digital Services</span></span>
+    </a>
+    <div class="header-actions">
+      <a class="lang" href="../../admin/index.html">الطلبات</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">الإدارة</p>
+  <h1>إدارة الإحالات</h1>
+  <p class="lead">المُحيلين، الصفقات اللي جابوها، والتحويلات. الرصيد بيتحسب لما تحدد إن العميل دفع.</p>
+</div></section>
+
+<section class="section"><div class="wrap" style="max-width:1100px">
+
+  <div class="ra-card" id="loginBox" hidden>
+    <h2 class="ra-t">دخول الإدارة</h2>
+    <form id="loginForm" class="form" novalidate>
+      <div class="field"><label for="a-email">الإيميل</label><input id="a-email" type="email" dir="ltr" value="hassanahmedh45321@gmail.com"></div>
+      <div class="field"><label for="a-pass">كلمة السر</label><input id="a-pass" type="password" dir="ltr"></div>
+      <button class="btn btn--gold" type="submit">دخول</button>
+      <p class="ra-msg" id="loginMsg"></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="ra-head">
+      <p class="ra-muted" id="summary">—</p>
+      <div class="ra-btns">
+        <a class="btn btn--ghost btn--sm" href="../../admin/index.html">الطلبات</a>
+        <button class="btn btn--ghost btn--sm" type="button" id="btnRefresh">تحديث</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="btnOut">خروج</button>
+      </div>
+    </div>
+
+    <div class="ra-card">
+      <h2 class="ra-t">طلبات التحويل</h2>
+      <p class="ra-muted">التحويل من ١٠ الصبح لـ١٠ بالليل. الطلبات الليلية بتتحوّل أول ما اليوم يبدأ.</p>
+      <div class="ra-wrap"><table class="ra-table" id="wdTable"></table></div>
+    </div>
+
+    <div class="ra-card">
+      <h2 class="ra-t">الصفقات والطلبات</h2>
+      <p class="ra-muted">حدّد المُحيل لكل طلب، اكتب قيمة الشغل، وعلّم «العميل دفع» لما الفلوس تيجي — ساعتها بس الرصيد بيتحسب.</p>
+      <div class="ra-wrap"><table class="ra-table" id="ordTable"></table></div>
+    </div>
+
+    <div class="ra-card">
+      <h2 class="ra-t">المُحيلين</h2>
+      <div class="ra-wrap"><table class="ra-table" id="refTable"></table></div>
+    </div>
+  </div>
+
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="footer__bottom">
+    <span>© 2026 Hassan Labib Digital Services. جميع الحقوق محفوظة.</span>
+  </div></div>
+</footer>
+
+<script src="../../assets/js/referral-admin.js"></script>
+</body>
+</html>
